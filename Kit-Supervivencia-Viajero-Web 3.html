@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>Kit de Supervivencia del Viajero — Viajero Hostels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light only;
+  --ink:#2B1B12;
+  --paper:#FFFFFF;
+  --cream2:#FFF1DF;
+  --peach:#FFE4C2;
+  --yellow:#FBBE01;
+  --orange:#F0670E;
+  --red:#E32412;
+  --teal:#0F6E68;
+  --inksoft:#6B5647;
+  --line:#F3DCC0;
+  --muted:#A8927F;
+  --font-display:'Poppins',sans-serif;
+  --font-body:'Poppins',sans-serif;
+  --font-accent:'Lora',serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; background:var(--paper); color-scheme:light only;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  color-scheme:light only;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+/* ---------------- language bar ---------------- */
+.langbar{
+  position:sticky; top:0; z-index:50;
+  background:var(--orange);
+  display:flex; align-items:center; justify-content:center;
+  gap:2px; padding:9px 10px;
+  box-shadow:0 2px 14px rgba(200,90,10,.25);
+}
+.langbar button{
+  appearance:none; border:none; cursor:pointer;
+  background:transparent; color:#FFE2C4;
+  font-family:var(--font-display); font-weight:700; font-size:12px;
+  letter-spacing:.04em;
+  padding:7px 13px; border-radius:20px;
+  transition:background .2s, color .2s;
+}
+.langbar button:hover{ color:#fff; }
+.langbar button.active{ background:var(--ink); color:#fff; }
+.langbar button:focus-visible{ outline:2px solid var(--yellow); outline-offset:2px; }
+
+/* ---------------- hero ---------------- */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(560px 420px at 88% -8%, var(--peach), transparent 60%),
+    var(--paper);
+  color:var(--ink);
+  padding:34px 22px 26px;
+}
+.hero-blob{
+  position:absolute; z-index:1; border-radius:44% 56% 62% 38% / 45% 40% 60% 55%;
+  background:radial-gradient(circle at 35% 30%, var(--yellow), var(--orange) 55%, var(--red) 105%);
+}
+.hero .hero-blob.b1{ width:230px; height:230px; top:-60px; right:-60px; }
+.photoslot{
+  position:relative; z-index:2; overflow:hidden;
+  border-radius:28px 60px 28px 60px;
+  background:linear-gradient(135deg, var(--yellow), var(--orange) 60%, var(--red));
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  color:#fff; text-align:center; gap:6px;
+}
+.photoslot .cam{ font-size:28px; line-height:1; opacity:.92; }
+.photoslot span{ font-size:10px; font-weight:700; letter-spacing:.04em; opacity:.92; }
+.photoslot.hero-photo{ width:118px; height:118px; position:absolute; top:6px; right:16px; z-index:3; border-radius:50% 42% 58% 44%/48% 58% 42% 52%; }
+
+.hero-inner{ position:relative; z-index:2; max-width:720px; margin:0 auto; }
+.brandrow{ display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+.brandrow img{ width:52px; height:52px; border-radius:50%; box-shadow:0 0 0 3px #fff, 0 2px 10px rgba(0,0,0,.12); }
+.brandrow .name{ font-weight:800; font-size:14px; }
+.brandrow .place{ font-size:12px; color:var(--inksoft); }
+.hero h1{
+  font-family:var(--font-display); font-weight:800;
+  font-size:clamp(36px,9vw,54px); line-height:.98; margin:0 0 8px;
+  letter-spacing:-.01em; color:var(--ink);
+}
+.hero h1 .accent{ color:var(--orange); display:block; }
+.hero p.sub{
+  font-family:var(--font-accent); font-style:italic; font-size:15.5px;
+  color:var(--inksoft); max-width:440px; margin:16px 0 0; line-height:1.55;
+}
+
+/* hero CTA — book / extend stay */
+.herocta{
+  position:relative; z-index:2;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin:20px 0 0; padding:14px 18px;
+  background:linear-gradient(120deg, var(--ink), #3a2417);
+  border-radius:16px; text-decoration:none; color:#fff;
+  max-width:440px;
+}
+.herocta .t{ display:flex; flex-direction:column; gap:3px; }
+.herocta .l1{ font-weight:800; font-size:13.5px; }
+.herocta .l2{ font-size:11.5px; color:var(--yellow); font-weight:700; letter-spacing:.02em; }
+.herocta .arrow{ font-size:20px; flex:none; color:var(--yellow); }
+
+/* icon nav grid — app-icon style */
+.navgrid{
+  position:relative; z-index:2;
+  max-width:720px; margin:28px auto 0;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px 8px;
+}
+.navcard{
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  text-decoration:none; color:var(--ink);
+  padding:2px; border-radius:16px;
+  transition:transform .2s;
+}
+.navcard:hover{ transform:translateY(-3px); }
+.navcard .ic{
+  width:52px; height:52px; border-radius:16px;
+  display:flex; align-items:center; justify-content:center; flex:none;
+  background:var(--teal); color:#fff; font-size:23px;
+  box-shadow:0 5px 12px rgba(15,110,104,.28);
+}
+.navcard.money .ic, .navcard.contact .ic{ background:var(--orange); box-shadow:0 5px 12px rgba(240,103,14,.3); }
+.navcard .txt{ font-size:10.5px; font-weight:700; line-height:1.2; text-align:center; }
+
+/* wave divider between sections */
+.wave{ display:block; width:100%; height:46px; margin-top:-1px; }
+.wave path{ fill:var(--cream2); }
+.wave.flip path{ fill:var(--paper); }
+
+/* ---------------- sections ---------------- */
+section.stop{
+  max-width:720px; margin:0 auto; padding:40px 22px 34px;
+  scroll-margin-top:56px;
+}
+.stop.tint{ max-width:none; background:var(--cream2); }
+.stop.tint > *{ max-width:720px; margin-left:auto; margin-right:auto; }
+.stop .eyebrow{
+  display:flex; align-items:center; gap:10px;
+  color:var(--orange); font-weight:800; font-size:12px; letter-spacing:.06em;
+  text-transform:uppercase; margin-bottom:6px;
+}
+.stop .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--orange); }
+.stop h2{
+  font-family:var(--font-display); font-weight:800; font-size:clamp(24px,5vw,32px);
+  margin:0 0 14px; line-height:1.08; color:var(--ink);
+}
+.stop .intro{
+  font-family:var(--font-accent); font-style:italic; color:var(--inksoft);
+  font-size:15px; line-height:1.55; margin:0 0 22px; max-width:560px;
+}
+
+/* info cards (parada 1) */
+.cardgrid{ display:grid; grid-template-columns:1fr; gap:12px; }
+@media(min-width:560px){ .cardgrid{ grid-template-columns:1fr 1fr; } }
+.infocard{
+  background:#fff; border:1px solid var(--line); border-radius:18px;
+  padding:16px 16px 14px; position:relative;
+  box-shadow:0 3px 14px rgba(120,80,40,.06);
+}
+.infocard a.wrap{ position:absolute; inset:0; border-radius:18px; }
+.infocard .head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.infocard .ic{
+  width:36px; height:36px; border-radius:50%; flex:none;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--orange); color:#fff; font-size:17px;
+}
+.infocard h3{ margin:0; font-size:15px; font-weight:700; }
+.infocard .val{ font-size:13.5px; color:var(--inksoft); line-height:1.5; }
+.infocard .val b{ color:var(--orange); font-size:15px; }
+.infocard .note{ font-size:11.5px; color:var(--muted); margin-top:8px; }
+
+.tipstrip{
+  background:#fff; border:1.5px dashed var(--orange); color:var(--ink); border-radius:16px;
+  padding:14px 16px; margin-top:14px; display:flex; gap:12px; align-items:flex-start;
+}
+.tipstrip .lbl{ color:var(--orange); font-weight:800; font-size:12px; flex:none; padding-top:2px; }
+.tipstrip .body p{ margin:0 0 4px; font-size:13px; }
+.tipstrip .body p.small{ color:var(--inksoft); font-size:11.5px; margin:0; }
+
+.pending{ font-family:var(--font-accent); font-style:italic; font-size:11.5px; color:var(--muted); margin-top:12px; }
+
+/* radar map */
+.radarwrap{
+  background:#fff; border:1px solid var(--line); border-radius:22px;
+  padding:20px; margin-bottom:6px;
+  box-shadow:0 3px 14px rgba(120,80,40,.06);
+}
+.radar{
+  position:relative; width:100%; max-width:360px; aspect-ratio:1/1; margin:0 auto;
+}
+.radar .ring{
+  position:absolute; border:1px dashed #F0D9B8; border-radius:50%;
+  top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.radar .sweep{
+  position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  background:conic-gradient(from 0deg, rgba(240,103,14,.18), transparent 30%);
+  animation:spin 7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce){ .radar .sweep{ animation:none; } }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.radar .hostel{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:15%; aspect-ratio:1/1; border-radius:50%; z-index:3;
+  background:radial-gradient(circle at 38% 35%, var(--yellow), var(--orange) 55%, var(--red) 100%);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:800; font-size:13px;
+  box-shadow:0 0 0 6px #fff;
+}
+.radar .hostel-label{
+  position:absolute; top:64%; left:50%; transform:translate(-50%,0);
+  font-size:9px; font-weight:800; text-align:center; letter-spacing:.03em; z-index:3;
+  white-space:nowrap; color:var(--ink);
+}
+.radar .pt{
+  position:absolute; width:13%; aspect-ratio:1/1; border-radius:50%;
+  transform:translate(-50%,-50%); z-index:2;
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  text-decoration:none; transition:transform .2s;
+  box-shadow:0 2px 8px rgba(120,80,40,.18);
+}
+.radar .pt:hover{ transform:translate(-50%,-50%) scale(1.14); }
+.radar .pt{ font-size:19px; line-height:1; }
+.radar .pt-label{
+  position:absolute; transform:translate(-50%,0); text-align:center;
+  font-size:9.5px; font-weight:700; color:var(--ink); z-index:2;
+  white-space:nowrap; max-width:90px; overflow:hidden; text-overflow:ellipsis;
+  pointer-events:none;
+}
+.radar-note{ font-family:var(--font-accent); font-style:italic; font-size:11.5px; color:var(--muted); text-align:center; margin-top:14px; }
+
+/* directory list */
+.directory{ margin-top:18px; }
+.dirow{
+  display:flex; align-items:flex-start; gap:12px;
+  padding:13px 0; border-bottom:1px solid var(--line);
+  text-decoration:none; color:inherit;
+}
+.dirow:last-child{ border-bottom:none; }
+.dirow .ic{
+  width:30px; height:30px; border-radius:50%; flex:none;
+  display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px;
+}
+.dirow .txt{ flex:1; min-width:0; }
+.dirow .txt h4{ margin:0 0 2px; font-size:14px; font-weight:700; }
+.dirow .txt p{ margin:0; font-size:12.5px; color:var(--inksoft); }
+.dirow .go{ flex:none; font-size:10.5px; font-weight:800; color:var(--orange); letter-spacing:.03em; padding-top:6px; }
+
+/* bullet list */
+ul.bullets{ list-style:none; margin:0 0 18px; padding:0; }
+ul.bullets li{
+  position:relative; padding-left:18px; margin-bottom:10px;
+  font-size:13.5px; line-height:1.5; color:var(--inksoft);
+}
+ul.bullets li::before{
+  content:''; position:absolute; left:0; top:6px; width:6px; height:6px; border-radius:50%;
+  background:var(--orange);
+}
+ul.bullets.teal li::before{ background:var(--teal); }
+ul.bullets li b{ color:var(--ink); }
+.stop h3.sub{ font-size:15px; font-weight:700; margin:22px 0 10px; color:var(--ink); }
+
+.emergency{
+  background:linear-gradient(120deg, var(--ink), #3a2417); color:#fff; border-radius:18px; padding:18px;
+  display:flex; align-items:center; gap:16px; margin:18px 0 24px;
+  text-decoration:none;
+}
+.emergency .num{
+  width:64px; height:64px; border-radius:50%; flex:none;
+  background:radial-gradient(circle at 38% 35%, var(--yellow), var(--orange) 55%, var(--red) 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:22px;
+}
+.emergency h4{ margin:0 0 4px; font-size:14px; }
+.emergency p{ margin:0; font-size:12px; color:#E9DCCD; }
+
+/* photo placeholder blocks used inline in sections */
+.photoband{
+  height:150px; border-radius:22px; margin:0 0 22px;
+  background:linear-gradient(120deg, var(--peach), var(--cream2));
+  border:1.5px dashed #E7B57C;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;
+  color:var(--orange);
+}
+.photoband .cam{ font-size:26px; line-height:1; }
+.photoband span{ font-family:var(--font-display); font-weight:700; font-size:11px; letter-spacing:.03em; color:#B87A34; }
+
+/* footer / contacts */
+.footpage{ background:linear-gradient(160deg, var(--orange), #D14F0A 75%); color:#fff; padding:46px 22px 30px; margin-top:0; position:relative; overflow:hidden;}
+.footpage .hero-blob{ background:radial-gradient(circle at 35% 30%, var(--yellow), #fff2 90%); opacity:.25; width:260px; height:260px; bottom:-120px; left:-100px; top:auto; right:auto; }
+.footpage-inner{ max-width:720px; margin:0 auto; position:relative; z-index:2; }
+.contactrow{ display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.22); text-decoration:none; color:inherit; }
+.contactrow:last-of-type{ border-bottom:none; }
+.contactrow .ic{ width:34px; height:34px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.18); color:#fff; font-size:16px;}
+.contactrow h4{ margin:0 0 2px; font-size:13.5px; font-weight:600; color:#FFE2C4;}
+.contactrow .val{ font-weight:800; color:#fff; font-size:15px; }
+.contactrow .sub{ font-size:11.5px; color:#FFE2C4; margin-top:2px; }
+.closing{ margin-top:28px; }
+.closing h3{ margin:0 0 4px; font-size:16px; }
+.closing p{ margin:0; font-size:12px; color:#FFE2C4; }
+
+/* promo card — book / other cities */
+.promocard{
+  display:block; text-decoration:none; color:var(--ink);
+  background:#fff; border-radius:20px; padding:20px 20px 18px;
+  margin-top:30px; box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
+.promo-badge{
+  display:inline-block; background:var(--cream2); color:var(--orange);
+  font-weight:800; font-size:10.5px; letter-spacing:.05em;
+  padding:5px 10px; border-radius:20px; margin-bottom:10px;
+}
+.promocard h3{ margin:0 0 6px; font-size:19px; font-weight:800; color:var(--ink); }
+.promocard p{ margin:0 0 16px; font-size:13px; color:var(--inksoft); line-height:1.5; }
+.promo-code{
+  display:flex; align-items:center; gap:10px;
+  background:var(--cream2); border:1.5px dashed var(--orange); border-radius:12px;
+  padding:10px 14px; margin-bottom:14px;
+}
+.promo-code span{ font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.04em; }
+.promo-code b{ font-size:17px; letter-spacing:.03em; color:var(--orange); }
+.promo-btn{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--orange); color:#fff; font-weight:800; font-size:13px;
+  padding:13px; border-radius:12px;
+}
+.promo-btn .arrow{ font-size:16px; }
+.finemeta{ display:flex; justify-content:space-between; font-size:10px; color:#FFD9AE; margin-top:26px; letter-spacing:.03em; }
+
+/* generic icon svg color helper */
+.i-teal{ background:var(--teal); } .i-orange{ background:var(--orange); }
+.hr{ height:1px; background:var(--line); margin:0 auto; max-width:720px; }
+
+/* ---------------- hostel floor plan (Mapa del hostel) ---------------- */
+.house-title{ font-size:15px; font-weight:800; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+.house-title .badge{ background:var(--orange); color:#fff; font-size:10px; font-weight:800; padding:3px 9px; border-radius:20px; }
+.house-sub{ font-size:11.5px; color:var(--muted); margin:0 0 14px; }
+.houses-row{
+  display:flex; align-items:stretch; gap:0;
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity; padding-bottom:10px; margin:0 -22px; padding-left:22px; padding-right:22px;
+}
+.house-col{ flex:0 0 auto; width:280px; scroll-snap-align:start; }
+.house-col + .house-col{ margin-left:0; }
+.house-connector{
+  flex:0 0 46px; position:relative; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start; padding-top:210px;
+}
+.connector-line{
+  position:absolute; top:224px; left:0; right:0; height:2px;
+  background:repeating-linear-gradient(to right, var(--red) 0 6px, transparent 6px 11px);
+}
+.connector-chip{
+  position:relative; z-index:1; background:var(--red); color:#fff;
+  font-size:8px; font-weight:800; padding:6px 4px; border-radius:8px;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  text-align:center; line-height:1.15; box-shadow:0 3px 8px rgba(227,36,18,.32);
+  white-space:nowrap;
+}
+.connector-chip .ic{ font-size:13px; }
+.connector-banner{
+  background:#FCE3DE; border:1.5px dashed var(--red); color:var(--red);
+  border-radius:14px; padding:10px 14px; font-weight:800; font-size:11px;
+  text-align:center; margin:4px 0 14px; line-height:1.4;
+}
+.plan{ border:1px solid var(--line); border-radius:20px; overflow:visible; background:var(--cream2); position:relative; }
+.plan::before{
+  content:''; position:absolute; top:56px; bottom:16px; left:50%;
+  border-left:2px dotted var(--orange); z-index:0;
+}
+.plan.plan2::before{ top:150px; }
+.tier{ display:grid; grid-template-columns:1fr 64px 1fr; gap:6px; padding:6px; position:relative; }
+.tier:first-child{ border-radius:18px 18px 0 0; overflow:hidden; }
+.tier.amenity-only{ grid-template-columns:1fr; }
+.plan .room{
+  background:#fff; border:1px solid var(--line); border-radius:10px;
+  padding:10px 4px; text-align:center; font-weight:800; font-size:13.5px;
+  box-shadow:0 2px 6px rgba(120,80,40,.05); position:relative; z-index:1; color:var(--ink);
+}
+.plan .spine{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-size:8px; font-weight:800; color:var(--teal); text-align:center; line-height:1.15;
+  letter-spacing:.02em; position:relative; z-index:1;
+}
+.plan .spine .ic{ font-size:15px; margin-bottom:2px; }
+.plan .amenity{
+  background:var(--peach); border:1px dashed #E7B57C; border-radius:12px;
+  padding:9px 6px; text-align:center; font-weight:800; font-size:10.5px; color:#B87A34;
+  display:flex; flex-direction:column; align-items:center; gap:3px; position:relative; z-index:1;
+}
+.plan .amenity .ic{ font-size:16px; }
+.plan .amenity.tall{ padding-top:15px; padding-bottom:15px; }
+.plan .entrance{
+  background:var(--ink); color:#fff; border-radius:14px; margin:10px 6px 6px;
+  padding:13px; text-align:center; font-weight:800; font-size:12.5px;
+}
+.pasillo-box{ background:#FCE3DE; border:1.5px dashed var(--red); color:var(--red); position:relative; }
+.side-nook{
+  position:absolute; left:0; top:50%; transform:translate(-60%,-50%);
+  width:22px; height:22px; border-radius:50%; z-index:4;
+  background:var(--peach); border:1.5px dashed #E7B57C;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 0 4px var(--cream2);
+}
+.side-nook .ic{ font-size:11px; }
+.plan-legend{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; margin-bottom:26px; }
+.plan-legend .item{ display:flex; align-items:center; gap:6px; font-size:11px; color:var(--inksoft); font-weight:600; }
+.plan-legend .dot{ width:10px; height:10px; border-radius:4px; flex:none; }
+
+/* ---------------- room finder ---------------- */
+.finder{
+  background:#fff; border:1.5px solid var(--orange); border-radius:18px;
+  padding:16px 16px 14px; margin:18px 0 26px;
+  box-shadow:0 6px 20px rgba(240,103,14,.1);
+}
+.finder h3{ margin:0 0 3px; font-size:14.5px; font-weight:800; }
+.finder p{ margin:0 0 12px; font-size:11.5px; color:var(--inksoft); }
+.finder-row{ display:flex; gap:8px; }
+.finder select{
+  flex:1; appearance:none; border:1.5px solid var(--line); border-radius:10px;
+  padding:10px 12px; font-family:inherit; font-weight:700; font-size:14px;
+  color:var(--ink); background:var(--cream2);
+}
+.finder button{
+  appearance:none; border:none; cursor:pointer; background:var(--orange); color:#fff;
+  font-family:inherit; font-weight:800; font-size:13px; padding:10px 16px; border-radius:10px;
+  white-space:nowrap;
+}
+.finder-result{
+  display:none; margin-top:12px; padding:11px 13px; background:var(--cream2);
+  border-radius:12px; font-size:12.5px; color:var(--ink); line-height:1.5; font-weight:600;
+}
+.finder-result.show{ display:block; }
+.finder-result b{ color:var(--orange); }
+
+/* route highlight states */
+.tier.on-route{ position:relative; }
+.tier.on-route::after{
+  content:''; position:absolute; top:-3px; bottom:-3px; left:50%;
+  width:6px; background:var(--yellow); transform:translateX(-50%);
+  border-radius:4px; z-index:0; box-shadow:0 0 10px rgba(251,190,1,.65);
+}
+.room.route-target{
+  background:var(--orange) !important; color:#fff !important;
+  border-color:var(--orange) !important;
+  box-shadow:0 0 0 5px rgba(240,103,14,.22);
+  animation:pulseRoom 1.4s ease-in-out infinite;
+}
+@keyframes pulseRoom{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.06); } }
+.pasillo-box.route-active, .entrance.route-active{
+  background:var(--orange) !important; color:#fff !important; border-color:var(--orange) !important;
+}
+.pasillo-box.route-active .corridor-branch .arm{ background:var(--orange); }
+@media (prefers-reduced-motion: reduce){ .room.route-target{ animation:none; } }
+</style>
+</head>
+<body>
+
+<div class="langbar" role="navigation" aria-label="Selector de idioma">
+  <button data-lang="es" class="active">ES</button>
+  <button data-lang="en">EN</button>
+  <button data-lang="fr">FR</button>
+  <button data-lang="pt">PT</button>
+  <button data-lang="de">DE</button>
+</div>
+
+<div id="app">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-blob b1"></div>
+  <div class="photoslot hero-photo">
+    <span class="cam">📷</span>
+    <span data-i18n="hero.photoLabel">TU FOTO AQUÍ</span>
+  </div>
+  <div class="hero-inner">
+    <div class="brandrow">
+      <img src="data:image/jpeg;base64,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" alt="Viajero Hostels">
+      <div>
+        <div class="name">VIAJERO HOSTELS</div>
+        <div class="place" data-i18n="hero.place">Centro Histórico · Cartagena de Indias</div>
+      </div>
+    </div>
+    <h1 data-i18n-html="hero.title">KIT DE<br>SUPERVIVENCIA<span class="accent">DEL VIAJERO</span></h1>
+    <p class="sub" data-i18n="hero.subtitle">Todo lo que necesitas para moverte, cuidarte y disfrutar el Centro Histórico de Cartagena como uno más de la casa.</p>
+
+    <a class="herocta" href="https://www.viajerohostels.com/es" target="_blank" rel="noopener">
+      <span class="t">
+        <span class="l1" data-i18n="cta.hero1">Extiende tu viaje o reserva con nosotros</span>
+        <span class="l2" data-i18n="cta.hero2">Código VIAJEROCTG · precio especial</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+
+    <nav class="navgrid" aria-label="Secciones">
+      <a class="navcard" href="#parada01"><span class="ic" data-icon="wifi">📶</span><span class="txt" data-i18n="nav.01">Lo básico</span></a>
+      <a class="navcard money" href="#parada02"><span class="ic" data-icon="coin">💵</span><span class="txt" data-i18n="nav.02">Dinero</span></a>
+      <a class="navcard" href="#parada03"><span class="ic" data-icon="food">🍽️</span><span class="txt" data-i18n="nav.03">Comer</span></a>
+      <a class="navcard" href="#parada04"><span class="ic" data-icon="shield">🛡️</span><span class="txt" data-i18n="nav.04">Seguridad</span></a>
+      <a class="navcard" href="#parada05"><span class="ic" data-icon="car">🚕</span><span class="txt" data-i18n="nav.05">Movilidad</span></a>
+      <a class="navcard" href="#parada06"><span class="ic" data-icon="sun">☀️</span><span class="txt" data-i18n="nav.06">Clima</span></a>
+      <a class="navcard" href="#parada07"><span class="ic" data-icon="people">👥</span><span class="txt" data-i18n="nav.07">Explora</span></a>
+      <a class="navcard contact" href="#parada08"><span class="ic" data-icon="phone">📞</span><span class="txt" data-i18n="nav.08">Contactos</span></a>
+      <a class="navcard" href="#parada09"><span class="ic" data-icon="map">🧭</span><span class="txt" data-i18n="nav.09">Mapa del hostel</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 01 LO BASICO ============ -->
+<section class="stop" id="parada01">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="p01.eyebrow">Parada 01 · Check-in</span></div>
+  <h2 data-i18n="p01.title">Lo básico de la casa</h2>
+  <p class="intro" data-i18n="p01.intro">¡Bienvenido/a a Viajero! Guarda estos datos apenas llegues — te van a servir todos los días de tu estadía.</p>
+
+  <div class="cardgrid">
+    <div class="infocard">
+      <div class="head"><span class="ic" data-icon="wifi">📶</span><h3 data-i18n="p01.wifi.h">WiFi</h3></div>
+      <div class="val"><span data-i18n="p01.wifi.network">Red: Viajero</span><br><span data-i18n="p01.wifi.password">Contraseña: viajeroctg</span></div>
+      <div class="note" data-i18n="p01.wifi.note">Pídesela también al equipo de recepción al llegar.</div>
+    </div>
+    <div class="infocard">
+      <div class="head"><span class="ic" data-icon="clock">🕒</span><h3 data-i18n="p01.hours.h">Horarios</h3></div>
+      <div class="val"><span data-i18n="p01.hours.in">Check-in: 3:00 p.m.</span><br><span data-i18n="p01.hours.out">Check-out: 11:00 a.m.</span></div>
+      <div class="note" data-i18n="p01.hours.note">¿Llegas antes o necesitas más tiempo? Pregunta en recepción.</div>
+    </div>
+    <div class="infocard">
+      <a class="wrap" href="https://wa.me/573182575354" aria-label="WhatsApp recepción"></a>
+      <div class="head"><span class="ic" data-icon="phone">📞</span><h3 data-i18n="p01.reception.h">Recepción</h3></div>
+      <div class="val"><span data-i18n="p01.reception.label">WhatsApp / llamadas:</span><br><b>+57 318 257 5354</b></div>
+      <div class="note" data-i18n="p01.reception.note">Toca la tarjeta para abrir WhatsApp.</div>
+    </div>
+    <div class="infocard">
+      <a class="wrap" href="https://www.google.com/maps/search/?api=1&query=Calle+38+%2310-45+Centro+Historico+Cartagena+de+Indias" aria-label="Abrir dirección en Maps"></a>
+      <div class="head"><span class="ic" data-icon="pin">📍</span><h3 data-i18n="p01.address.h">Dirección</h3></div>
+      <div class="val" data-i18n="p01.address.pending">Calle 38 #10-45, Centro Histórico</div>
+      <div class="note" data-i18n="p01.address.note">Toca para buscar Viajero en Maps.</div>
+    </div>
+  </div>
+
+  <div class="tipstrip">
+    <div class="lbl" data-i18n="p01.tip.label">TIP</div>
+    <div class="body">
+      <p data-i18n="p01.tip.body">Guarda el número de recepción como contacto — lo vas a usar más de lo que crees.</p>
+      <p class="small" data-i18n="p01.tip.small">Escríbenos por WhatsApp para pedir toallas, recomendaciones o ayuda con un tour.</p>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 500 40" preserveAspectRatio="none"><path d="M0,14 C120,40 180,0 260,16 C360,34 420,4 500,20 L500,40 L0,40 Z"></path></svg>
+
+<!-- ============ 02 DINERO ============ -->
+<section class="stop tint" id="parada02">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="p02.eyebrow">Parada 02 · Dinero</span></div>
+  <h2 data-i18n="p02.title">ATM y money exchange cerca</h2>
+  <p class="intro" data-i18n="p02.intro">Cajeros, bancos y casas de cambio a pocos minutos caminando del hostel — para que nunca te quedes sin efectivo.</p>
+  <div class="radarwrap">
+    <div class="radar" id="radar-money" data-icon="coin" data-accent="teal"></div>
+    <p class="radar-note" data-i18n="places.radarNote">Mapa ilustrativo, no a escala — todas las opciones son igual de recomendadas.</p>
+  </div>
+  <div class="directory" id="dir-money"></div>
+</section>
+
+<svg class="wave flip" viewBox="0 0 500 40" preserveAspectRatio="none"><path d="M0,14 C120,40 180,0 260,16 C360,34 420,4 500,20 L500,40 L0,40 Z"></path></svg>
+
+<!-- ============ 03 COMIDA ============ -->
+<section class="stop" id="parada03">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="p03.eyebrow">Parada 03 · Comida</span></div>
+  <h2 data-i18n="p03.title">Dónde comer cerca</h2>
+  <p class="intro" data-i18n="p03.intro">Algunos de nuestros favoritos en San Diego, todos caminando desde Viajero. Iremos sumando más con el tiempo.</p>
+  <div class="photoband">
+    <span class="cam">📷</span>
+    <span data-i18n="places.photoPending">FOTOS PRÓXIMAMENTE</span>
+  </div>
+  <div class="radarwrap">
+    <div class="radar" id="radar-food" data-icon="food" data-accent="orange"></div>
+    <p class="radar-note" data-i18n="places.radarNote">Mapa ilustrativo, no a escala — todas las opciones son igual de recomendadas.</p>
+  </div>
+  <div class="directory" id="dir-food"></div>
+</section>
+
+<svg class="wave" viewBox="0 0 500 40" preserveAspectRatio="none"><path d="M0,14 C120,40 180,0 260,16 C360,34 420,4 500,20 L500,40 L0,40 Z"></path></svg>
+
+<!-- ============ 04 SEGURIDAD ============ -->
+<section class="stop tint" id="parada04">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="p04.eyebrow">Parada 04 · Seguridad</span></div>
+  <h2 data-i18n="p04.title">Moverte seguro por Cartagena</h2>
+
+  <h3 class="sub" data-i18n="p04.zonesH">Zonas donde estarás la mayor parte del tiempo</h3>
+  <ul class="bullets">
+    <li data-i18n-html="p04.zone1"><b>Centro Histórico, Getsemaní, Bocagrande y El Laguito:</b> muy transitadas y seguras de día.</li>
+    <li data-i18n-html="p04.zone2"><b>De noche:</b> muévete en Uber/InDriver o taxi, sobre todo si sales de estas zonas.</li>
+    <li data-i18n-html="p04.zone3"><b>Mercado de Bazurto:</b> interesante, pero mejor visitarlo con un tour o guía local.</li>
+  </ul>
+
+  <a class="emergency" href="tel:123">
+    <div class="num">123</div>
+    <div>
+      <h4 data-i18n="p04.emergency.h">Línea única de emergencias — Colombia</h4>
+      <p data-i18n="p04.emergency.p">Gratis, 24/7, desde cualquier celular o fijo. Conecta con policía, ambulancia y bomberos. Toca para llamar.</p>
+    </div>
+  </a>
+
+  <h3 class="sub" data-i18n="p04.policeH">Policía de Turismo</h3>
+  <p class="intro" style="margin-bottom:18px" data-i18n="p04.policeP">Unidad especializada en atender a extranjeros (robos, estafas, documentos perdidos). Pregunta por ella en el Centro Histórico o Getsemaní si necesitas ayuda no urgente.</p>
+
+  <h3 class="sub" data-i18n="p04.tipsH">Consejos rápidos</h3>
+  <ul class="bullets teal">
+    <li data-i18n="p04.tip1">No cambies dinero en la calle: usa cajeros o casas de cambio establecidas.</li>
+    <li data-i18n="p04.tip2">Camina con poco efectivo y deja los documentos originales guardados.</li>
+    <li data-i18n="p04.tip3">Acuerda el precio antes de subir a un taxi o contratar un servicio.</li>
+    <li data-i18n="p04.tip4">En la playa, no dejes tus cosas sin vigilancia.</li>
+  </ul>
+</section>
+
+<svg class="wave flip" viewBox="0 0 500 40" preserveAspectRatio="none"><path d="M0,14 C120,40 180,0 260,16 C360,34 420,4 500,20 L500,40 L0,40 Z"></path></svg>
+
+<!-- ============ 05 MOVILIDAD ============ -->
+<section class="stop" id="parada05">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="p05.eyebrow">Parada 05 · Movilidad</span></div>
+  <h2 data-i18n="p05.title">Moverte y pagar sin sustos</h2>
+
+  <h3 class="sub" data-i18n="p05.moveH">Cómo moverte por la ciudad</h3>
+  <ul class="bullets">
+    <li data-i18n="p05.move1">Uber, InDriver o taxis oficiales son las opciones más confiables.</li>
+    <li data-i18n="p05.move2">Si tomas un taxi de calle, acuerda la tarifa antes de subir.</li>
+    <li data-i18n="p05.move3">De noche, mejor pedir el transporte directo desde el hostel.</li>
+  </ul>
+
+  <h3 class="sub" data-i18n="p05.moneyH">Dinero y pagos</h3>
+  <ul class="bullets teal">
+    <li data-i18n="p05.money1">Retira en cajeros de bancos o casas de cambio reconocidas, nunca con cambistas de calle.</li>
+    <li data-i18n="p05.money2">Lleva algo de efectivo para el día a día, pero usa tarjeta cuando puedas.</li>
+    <li data-i18n="p05.money3">Un seguro de viaje con cobertura médica es una buena idea, aunque sea viaje nacional.</li>
+  </ul>
+
+  <h3 class="sub" data-i18n="p05.toursH">Tours y actividades</h3>
+  <p class="intro" data-i18n="p05.toursP">Antes de reservar un tour (islas, buceo, lanchas), pregunta en recepción por las alianzas del hostel — te ayudamos a contratar operadores confiables y certificados. Muy pronto agregaremos aquí el listado con contactos directos.</p>
+</section>
+
+<svg class="wave" viewBox="0 0 500 40" preserveAspectRatio="none"><path d="M0,14 C120,40 180,0 260,16 C360,34 420,4 500,20 L500,40 L0,40 Z"></path></svg>
+
+<!-- ============ 06 CLIMA ============ -->
+<section class="stop tint" id="parada06">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="p06.eyebrow">Parada 06 · Clima</span></div>
+  <h2 data-i18n="p06.title">Clima y qué llevar</h2>
+
+  <h3 class="sub" data-i18n="p06.climateH">El clima de Cartagena</h3>
+  <ul class="bullets">
+    <li data-i18n="p06.climate1">Diciembre a abril: temporada seca, calurosa y con cielos despejados.</li>
+    <li data-i18n="p06.climate2">Mayo a noviembre: temporada de lluvias, con aguaceros cortos y fuertes.</li>
+    <li data-i18n="p06.climate3">Hidrátate seguido — el calor húmedo deshidrata más rápido de lo normal.</li>
+  </ul>
+
+  <h3 class="sub" data-i18n="p06.packH">Qué llevar</h3>
+  <ul class="bullets teal">
+    <li data-i18n="p06.pack1">Protector solar, gorra y ropa ligera y fresca.</li>
+    <li data-i18n="p06.pack2">Documento de identidad — pídelo también antes de salir de noche.</li>
+    <li data-i18n="p06.pack3">Botella de agua reutilizable.</li>
+  </ul>
+
+  <h3 class="sub" data-i18n="p06.rulesH">Convivencia en la casa</h3>
+  <p class="pending" style="margin-bottom:14px" data-i18n="p06.rulesNote">* Versión resumida — la reemplazaremos por el reglamento oficial de Viajero.</p>
+  <ul class="bullets">
+    <li data-i18n="p06.rule1">Respeta el descanso de los demás huéspedes, sobre todo en horario nocturno.</li>
+    <li data-i18n="p06.rule2">Cuida las zonas comunes y los espacios compartidos como si fueran tuyos.</li>
+    <li data-i18n="p06.rule3">Cualquier duda o imprevisto, escríbenos primero por WhatsApp a recepción.</li>
+  </ul>
+</section>
+
+<svg class="wave flip" viewBox="0 0 500 40" preserveAspectRatio="none"><path d="M0,14 C120,40 180,0 260,16 C360,34 420,4 500,20 L500,40 L0,40 Z"></path></svg>
+
+<!-- ============ 07 VIVE GETSEMANI ============ -->
+<section class="stop" id="parada07">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="p07.eyebrow">Parada 07 · Explora</span></div>
+  <h2 data-i18n="p07.title">Vive el Centro y el hostel</h2>
+
+  <div class="photoband">
+    <span class="cam">📷</span>
+    <span data-i18n="places.photoPending">FOTOS PRÓXIMAMENTE</span>
+  </div>
+
+  <h3 class="sub" data-i18n="p07.hoodH">El barrio a tus pies</h3>
+  <ul class="bullets">
+    <li data-i18n="p07.hood1">Las murallas y la Plaza Santo Domingo, corazón del Centro Histórico, están a pocos pasos del hostel.</li>
+    <li data-i18n="p07.hood2">El Centro Histórico es famoso por sus balcones coloridos y su arquitectura colonial: recorre sus calles con calma y cámara en mano.</li>
+    <li data-i18n="p07.hood3">De noche el barrio se llena de música — salsa, champeta y vallenato en vivo.</li>
+  </ul>
+
+  <h3 class="sub" data-i18n="p07.hostelH">En Viajero</h3>
+  <ul class="bullets teal">
+    <li data-i18n="p07.hostel1">Sube al rooftop con piscina — una de las mejores vistas de la ciudad amurallada.</li>
+    <li data-i18n="p07.hostel2">Pregunta en recepción por las actividades del día: clases de baile, beer pong, yoga.</li>
+    <li data-i18n="p07.hostel3">¿Vas a salir de fiesta o de tour? Avísanos, con gusto te orientamos.</li>
+  </ul>
+
+  <p class="intro" data-i18n="p07.quote">"Viajero no es solo un lugar para dormir: es donde empiezan las mejores historias del viaje."</p>
+</section>
+
+<div class="hr"></div>
+
+<!-- ============ 09 MAPA DEL HOSTEL ============ -->
+<section class="stop" id="parada09">
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="p09.eyebrow">Ubícate</span></div>
+  <h2 data-i18n="p09.title">Mapa del hostel</h2>
+  <p class="intro" data-i18n="p09.intro">Viajero son dos casas conectadas por un pasillo interno. Aquí puedes ubicar tu habitación y las zonas comunes de cada una.</p>
+
+  <div class="finder">
+    <h3 data-i18n="finder.h">🔎 Encuentra tu habitación</h3>
+    <p data-i18n="finder.p">Elige tu número y te mostramos el camino desde recepción.</p>
+    <div class="finder-row">
+      <select id="room-select" aria-label="Número de habitación">
+        <option value="" data-i18n="finder.select">Elige tu número...</option>
+        <optgroup label="Casa 1">
+          <option value="101">101</option><option value="102">102</option><option value="103">103</option>
+          <option value="104">104</option><option value="105">105</option><option value="106">106</option>
+          <option value="107">107</option><option value="108">108</option><option value="109">109</option>
+          <option value="110">110</option><option value="111">111</option><option value="112">112</option>
+          <option value="113">113</option><option value="114">114</option><option value="115">115</option>
+          <option value="116">116</option>
+        </optgroup>
+        <optgroup label="Casa 2">
+          <option value="117">117</option><option value="118">118</option><option value="119">119</option>
+          <option value="120">120</option><option value="121">121</option><option value="122">122</option>
+          <option value="123">123</option><option value="124">124</option>
+        </optgroup>
+      </select>
+      <button id="room-find-btn" data-i18n="finder.btn">Ver ruta</button>
+    </div>
+    <div class="finder-result" id="finder-result"></div>
+  </div>
+
+  <div class="houses-row">
+    <div class="house-col">
+      <div class="house-title"><span class="badge">CASA 1</span><span data-i18n="p09.casa1H">Habitaciones 101 a 116</span></div>
+
+      <div class="plan" id="plan-casa1">
+        <div class="tier amenity-only">
+          <div class="amenity"><span class="ic">🚿</span>BAÑOS Y DUCHAS</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="108" data-house="1" data-side="left">108</div>
+          <div class="spine"><span class="ic">🧺</span>TENDEDERO</div>
+          <div class="room" data-room="109" data-house="1" data-side="right">109</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="107" data-house="1" data-side="left">107</div>
+          <div class="spine"><span class="ic">🪢</span>HAMACAS</div>
+          <div class="room" data-room="110" data-house="1" data-side="right">110</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="106" data-house="1" data-side="left">106</div>
+          <div class="spine"></div>
+          <div class="room" data-room="111" data-house="1" data-side="right">111</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="105" data-house="1" data-side="left">105</div>
+          <div class="spine"><span class="ic">🌳</span>PATIO</div>
+          <div class="room" data-room="112" data-house="1" data-side="right">112</div>
+        </div>
+        <div class="tier">
+          <div class="spine"></div>
+          <div class="spine"></div>
+          <div class="amenity pasillo-box" id="pasillo-box">
+            <span class="ic">🚪</span>PASILLO →
+          </div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="104" data-house="1" data-side="left">104</div>
+          <div class="spine"></div>
+          <div class="room" data-room="113" data-house="1" data-side="right">113</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="103" data-house="1" data-side="left">103</div>
+          <div class="spine"></div>
+          <div class="room" data-room="114" data-house="1" data-side="right">114</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="102" data-house="1" data-side="left">102</div>
+          <div class="spine"></div>
+          <div class="room" data-room="115" data-house="1" data-side="right">115</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="101" data-house="1" data-side="left">101</div>
+          <div class="spine"></div>
+          <div class="room" data-room="116" data-house="1" data-side="right">116</div>
+        </div>
+        <div class="tier">
+          <div class="amenity"><span class="ic">🚻</span>BAÑO</div>
+          <div class="spine"></div>
+          <div class="amenity"><span class="ic">🚻</span>BAÑO</div>
+        </div>
+        <div class="tier">
+          <div class="spine"></div>
+          <div class="spine"></div>
+          <div class="amenity" style="position:relative">
+            <span class="ic">💻</span>COWORK
+            <div class="side-nook"><span class="ic">🚻</span></div>
+          </div>
+        </div>
+        <div class="tier amenity-only">
+          <div class="entrance" id="entrance-casa1">🏠 <span data-i18n="p09.reception">RECEPCIÓN · ENTRADA</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="house-connector">
+      <div class="connector-line"></div>
+      <div class="connector-chip">🚪<span data-i18n="p09.turnRight">Casa 2 →</span></div>
+    </div>
+
+    <div class="house-col">
+      <div class="house-title"><span class="badge">CASA 2</span><span data-i18n="p09.casa2H">Habitaciones 117 a 124</span></div>
+      <p class="house-sub" data-i18n="p09.casa2Sub">Del 117 al 124, alrededor de la piscina.</p>
+
+      <div class="plan plan2" id="plan-casa2">
+        <div class="tier">
+          <div class="amenity tall">🚿<br>DUCHAS</div>
+          <div class="spine"></div>
+          <div class="spine"></div>
+        </div>
+        <div class="tier">
+          <div class="amenity tall">🚿<br>DUCHAS</div>
+          <div class="amenity"><span class="ic">🏊</span>PISCINA</div>
+          <div class="room" data-room="124" data-house="2" data-side="right">124</div>
+        </div>
+        <div class="tier">
+          <div class="spine"></div>
+          <div class="amenity"><span class="ic">🌳</span>ÁRBOL</div>
+          <div class="spine"></div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="117" data-house="2" data-side="left">117</div>
+          <div class="spine"><span class="ic">🌿</span>PATIO</div>
+          <div class="amenity"><span class="ic">🍹</span>COSTEÑITO<br><span style="font-size:7.5px;font-weight:700;opacity:.75" data-i18n="p09.restobar">RESTO BAR</span></div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="118" data-house="2" data-side="left">118</div>
+          <div class="spine"></div>
+          <div class="amenity"><span class="ic">🚻</span>BAÑO</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="119" data-house="2" data-side="left">119</div>
+          <div class="spine"></div>
+          <div class="amenity"><span class="ic">🍳</span>COCINA</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="120" data-house="2" data-side="left">120</div>
+          <div class="spine"></div>
+          <div class="room" data-room="123" data-house="2" data-side="right">123</div>
+        </div>
+        <div class="tier">
+          <div class="room" data-room="121" data-house="2" data-side="left">121</div>
+          <div class="spine"></div>
+          <div class="room" data-room="122" data-house="2" data-side="right">122</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector-banner" data-i18n="p09.connectorBanner">🔗 ENTRADA POR EL PASILLO DE CASA 1 — llega aquí, esquina superior izquierda</div>
+
+  <div class="plan-legend">
+    <div class="item"><span class="dot" style="background:#fff;border:1px solid var(--line)"></span><span data-i18n="p09.legendRoom">Habitación</span></div>
+    <div class="item"><span class="dot" style="background:var(--peach)"></span><span data-i18n="p09.legendCommon">Zona común</span></div>
+    <div class="item"><span class="dot" style="background:#FCE3DE;border:1px solid var(--red)"></span><span data-i18n="p09.legendConnect">Conexión entre casas</span></div>
+  </div>
+  <p class="pending" data-i18n="p09.note">* Boceto digital hecho a partir del plano de recepción — pregúntanos si te pierdes.</p>
+</section>
+
+<div class="hr"></div>
+
+<svg class="wave" viewBox="0 0 500 40" preserveAspectRatio="none" style="margin-bottom:-2px"><path d="M0,14 C120,40 180,0 260,16 C360,34 420,4 500,20 L500,40 L0,40 Z" fill="var(--orange)"></path></svg>
+
+<!-- ============ 08 CONTACTOS ============ -->
+<footer class="footpage" id="parada08">
+  <div class="hero-blob"></div>
+  <div class="footpage-inner">
+    <div class="eyebrow" style="color:var(--yellow)"><span class="dot" style="background:var(--yellow)"></span><span data-i18n="p08.eyebrow">Parada final · A un mensaje de distancia</span></div>
+    <h2 style="margin-bottom:22px" data-i18n="p08.title">Contactos rápidos</h2>
+
+    <a class="contactrow" href="https://wa.me/573182575354">
+      <span class="ic" data-icon="phone">📞</span>
+      <div><h4 data-i18n="p08.reception.h">Recepción Viajero</h4><div class="val">+57 318 257 5354</div><div class="sub" data-i18n="p08.reception.sub">Toca para abrir WhatsApp</div></div>
+    </a>
+    <a class="contactrow" href="tel:123">
+      <span class="ic" data-icon="shield" style="background:var(--teal)">🛡️</span>
+      <div><h4 data-i18n="p08.emergency.h">Emergencias nacionales</h4><div class="val">123</div><div class="sub" data-i18n="p08.emergency.sub">Policía, ambulancia y bomberos · toca para llamar</div></div>
+    </a>
+    <a class="contactrow" href="https://www.google.com/maps/search/?api=1&query=Calle+38+%2310-45+Centro+Historico+Cartagena+de+Indias">
+      <span class="ic" data-icon="pin">📍</span>
+      <div><h4 data-i18n="p08.address.h">Dirección</h4><div class="val" data-i18n="p08.address.val">Calle 38 #10-45</div><div class="sub" data-i18n="p08.address.sub">Toca para buscar Viajero en Maps</div></div>
+    </a>
+    <div class="contactrow" style="cursor:default">
+      <span class="ic" data-icon="wifi">📶</span>
+      <div><h4 data-i18n="p08.wifi.h">WiFi del hostel</h4><div class="val">Viajero</div><div class="sub" data-i18n="p08.wifi.sub">Contraseña: viajeroctg</div></div>
+    </div>
+
+
+    <a class="promocard" href="https://www.viajerohostels.com/es" target="_blank" rel="noopener">
+      <div class="promo-top">
+        <span class="promo-badge" data-i18n="promo.badge">SIGUIENTE PARADA</span>
+      </div>
+      <h3 data-i18n="promo.title">¿Ya vas para otra ciudad?</h3>
+      <p data-i18n="promo.body">Extiende tu estadía o reserva en cualquiera de nuestras sedes en Colombia — todas con el mismo código.</p>
+      <div class="promo-code">
+        <span data-i18n="promo.codeLabel">CÓDIGO</span>
+        <b>VIAJEROCTG</b>
+      </div>
+      <div class="promo-btn"><span data-i18n="promo.button">Reservar en viajerohostels.com</span> <span class="arrow">→</span></div>
+    </a>
+
+    <div class="closing">
+      <h3 data-i18n="p08.closing.h">¡Que tengas un gran viaje!</h3>
+      <p data-i18n="p08.closing.p">Guárdanos en tus contactos y cuenta con nosotros para lo que necesites.</p>
+    </div>
+
+    <div class="finemeta">
+      <span>VIAJERO HOSTELS · CENTRO HISTÓRICO, CARTAGENA</span>
+      <span data-i18n="p08.version">KIT DE SUPERVIVENCIA · v2.0 WEB</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+
+<script>
+// ============================================================
+// ICONS — plain emoji text. Far more compatible than inline SVG:
+// some restrictive file-preview renderers strip <svg> markup
+// entirely, but emoji are just unicode text and always render.
+// ============================================================
+const ICONS = {
+  wifi: '📶',
+  clock: '🕒',
+  phone: '📞',
+  pin: '📍',
+  shield: '🛡️',
+  car: '🚕',
+  coin: '💵',
+  food: '🍽️',
+  sun: '☀️',
+  people: '👥',
+};
+
+function svgIcon(name){ return ICONS[name] || ''; }
+
+// ============================================================
+// PLACES (name & address are proper nouns — not translated;
+// "note" is a short tag translated per language)
+// ============================================================
+const PLACES = {
+  money: [
+    { name:"Éxito San Diego", address:"Cl. 38 #10-85, San Diego",
+      note:{es:"cajero + supermercado", en:"ATM + supermarket", fr:"distributeur + supermarché", pt:"caixa eletrônico + supermercado", de:"Geldautomat + Supermarkt"} },
+    { name:"CC La Serrezuela", address:"Cra. 11 con Cl. 39, San Diego",
+      note:{es:"cajeros + centro comercial", en:"ATMs + mall", fr:"distributeurs + centre commercial", pt:"caixas eletrônicos + shopping", de:"Geldautomaten + Einkaufszentrum"} },
+    { name:"Davivienda", address:"Av. Venezuela, Cl. 35 #8A-44",
+      note:{es:"cajero + banco", en:"ATM + bank", fr:"distributeur + banque", pt:"caixa eletrônico + banco", de:"Geldautomat + Bank"} },
+    { name:"Western Union", address:"Av. Venezuela #8A-87, local 3, piso 1",
+      note:{es:"envío/cambio de dinero", en:"money transfer/exchange", fr:"transfert / change d'argent", pt:"envio/câmbio de dinheiro", de:"Geldtransfer / -wechsel"} },
+    { name:"Súper Dólar", address:"Cl. 36 #7-20, Centro Amurallado",
+      note:{es:"joyería + money exchange", en:"jewelry store + money exchange", fr:"bijouterie + bureau de change", pt:"joalheria + câmbio", de:"Juwelier + Geldwechsel"} },
+  ],
+  food: [
+    { name:"La Mulata", address:"Cl. del Quero #9-58, San Diego",
+      note:{es:"caribeña / mariscos", en:"Caribbean / seafood", fr:"caribéen / fruits de mer", pt:"caribenha / frutos do mar", de:"karibisch / Meeresfrüchte"} },
+    { name:"Quero Arepa", address:"Cl. 37 #9-130, San Diego",
+      note:{es:"arepas · abierto 24h", en:"arepas · open 24h", fr:"arepas · ouvert 24h/24", pt:"arepas · aberto 24h", de:"Arepas · 24 Stunden geöffnet"} },
+    { name:"La Vieja Guardia", address:"Cl. Portobello #10-15, San Diego",
+      note:{es:"mariscos", en:"seafood", fr:"fruits de mer", pt:"frutos do mar", de:"Meeresfrüchte"} },
+    { name:"Totopo", address:"Cl. 2ª de Badillo #36-95, San Diego",
+      note:{es:"restaurante", en:"restaurant", fr:"restaurant", pt:"restaurante", de:"Restaurant"} },
+    { name:"Los Tacos El Gordo", address:"Cra. 7 #36-63, San Diego",
+      note:{es:"restaurante", en:"restaurant", fr:"restaurant", pt:"restaurante", de:"Restaurant"} },
+  ],
+};
+
+// ============================================================
+// TRANSLATIONS
+// ============================================================
+const T = {
+  es: {
+    "hero.place":"Centro Histórico · Cartagena de Indias",
+    "cta.hero1":"Extiende tu viaje o reserva con nosotros",
+    "cta.hero2":"Código VIAJEROCTG · precio especial",
+    "hero.photoLabel":"TU FOTO AQUÍ",
+    "hero.title":"KIT DE<br>SUPERVIVENCIA<span class=\"accent\">DEL VIAJERO</span>",
+    "hero.subtitle":"Todo lo que necesitas para moverte, cuidarte y disfrutar el Centro Histórico de Cartagena como uno más de la casa.",
+    "nav.01":"Lo básico","nav.02":"Dinero","nav.03":"Comer",
+    "nav.04":"Seguridad","nav.05":"Movilidad","nav.06":"Clima",
+    "nav.07":"Explora","nav.08":"Contactos",
+    "p01.eyebrow":"Parada 01 · Check-in","p01.title":"Lo básico de la casa",
+    "p01.intro":"¡Bienvenido/a a Viajero! Guarda estos datos apenas llegues — te van a servir todos los días de tu estadía.",
+    "p01.wifi.h":"WiFi","p01.wifi.network":"Red: Viajero","p01.wifi.password":"Contraseña: viajeroctg","p01.wifi.note":"Pídesela también al equipo de recepción al llegar.",
+    "p01.hours.h":"Horarios","p01.hours.in":"Check-in: 3:00 p.m.","p01.hours.out":"Check-out: 11:00 a.m.","p01.hours.note":"¿Llegas antes o necesitas más tiempo? Pregunta en recepción.",
+    "p01.reception.h":"Recepción","p01.reception.label":"WhatsApp / llamadas:","p01.reception.note":"Toca la tarjeta para abrir WhatsApp.",
+    "p01.address.h":"Dirección","p01.address.pending":"Calle 38 #10-45, Centro Histórico","p01.address.note":"Toca para buscar Viajero en Maps.",
+    "p01.tip.label":"TIP","p01.tip.body":"Guarda el número de recepción como contacto — lo vas a usar más de lo que crees.",
+    "p01.tip.small":"Escríbenos por WhatsApp para pedir toallas, recomendaciones o ayuda con un tour.",
+        "p02.eyebrow":"Parada 02 · Dinero","p02.title":"ATM y money exchange cerca",
+    "p02.intro":"Cajeros, bancos y casas de cambio a pocos minutos caminando del hostel — para que nunca te quedes sin efectivo.",
+    "p03.eyebrow":"Parada 03 · Comida","p03.title":"Dónde comer cerca",
+    "p03.intro":"Algunos de nuestros favoritos en San Diego, todos caminando desde Viajero. Iremos sumando más con el tiempo.",
+    "places.radarNote":"Mapa ilustrativo, no a escala — todas las opciones son igual de recomendadas.",
+    "places.photoPending":"Fotos próximamente",
+    "places.openMaps":"ABRIR EN MAPS",
+    "p04.eyebrow":"Parada 04 · Seguridad","p04.title":"Moverte seguro por Cartagena",
+    "p04.zonesH":"Zonas donde estarás la mayor parte del tiempo",
+    "p04.zone1":"<b>Centro Histórico, Getsemaní, Bocagrande y El Laguito:</b> muy transitadas y seguras de día.",
+    "p04.zone2":"<b>De noche:</b> muévete en Uber/InDriver o taxi, sobre todo si sales de estas zonas.",
+    "p04.zone3":"<b>Mercado de Bazurto:</b> interesante, pero mejor visitarlo con un tour o guía local.",
+    "p04.emergency.h":"Línea única de emergencias — Colombia",
+    "p04.emergency.p":"Gratis, 24/7, desde cualquier celular o fijo. Conecta con policía, ambulancia y bomberos. Toca para llamar.",
+    "p04.policeH":"Policía de Turismo",
+    "p04.policeP":"Unidad especializada en atender a extranjeros (robos, estafas, documentos perdidos). Pregunta por ella en el Centro Histórico o Getsemaní si necesitas ayuda no urgente.",
+    "p04.tipsH":"Consejos rápidos",
+    "p04.tip1":"No cambies dinero en la calle: usa cajeros o casas de cambio establecidas.",
+    "p04.tip2":"Camina con poco efectivo y deja los documentos originales guardados.",
+    "p04.tip3":"Acuerda el precio antes de subir a un taxi o contratar un servicio.",
+    "p04.tip4":"En la playa, no dejes tus cosas sin vigilancia.",
+    "p05.eyebrow":"Parada 05 · Movilidad","p05.title":"Moverte y pagar sin sustos",
+    "p05.moveH":"Cómo moverte por la ciudad",
+    "p05.move1":"Uber, InDriver o taxis oficiales son las opciones más confiables.",
+    "p05.move2":"Si tomas un taxi de calle, acuerda la tarifa antes de subir.",
+    "p05.move3":"De noche, mejor pedir el transporte directo desde el hostel.",
+    "p05.moneyH":"Dinero y pagos",
+    "p05.money1":"Retira en cajeros de bancos o casas de cambio reconocidas, nunca con cambistas de calle.",
+    "p05.money2":"Lleva algo de efectivo para el día a día, pero usa tarjeta cuando puedas.",
+    "p05.money3":"Un seguro de viaje con cobertura médica es una buena idea, aunque sea viaje nacional.",
+    "p05.toursH":"Tours y actividades",
+    "p05.toursP":"Antes de reservar un tour (islas, buceo, lanchas), pregunta en recepción por las alianzas del hostel — te ayudamos a contratar operadores confiables y certificados. Muy pronto agregaremos aquí el listado con contactos directos.",
+    "p06.eyebrow":"Parada 06 · Clima","p06.title":"Clima y qué llevar",
+    "p06.climateH":"El clima de Cartagena",
+    "p06.climate1":"Diciembre a abril: temporada seca, calurosa y con cielos despejados.",
+    "p06.climate2":"Mayo a noviembre: temporada de lluvias, con aguaceros cortos y fuertes.",
+    "p06.climate3":"Hidrátate seguido — el calor húmedo deshidrata más rápido de lo normal.",
+    "p06.packH":"Qué llevar",
+    "p06.pack1":"Protector solar, gorra y ropa ligera y fresca.",
+    "p06.pack2":"Documento de identidad — pídelo también antes de salir de noche.",
+    "p06.pack3":"Botella de agua reutilizable.",
+    "p06.rulesH":"Convivencia en la casa",
+    "p06.rulesNote":"* Versión resumida — la reemplazaremos por el reglamento oficial de Viajero.",
+    "p06.rule1":"Respeta el descanso de los demás huéspedes, sobre todo en horario nocturno.",
+    "p06.rule2":"Cuida las zonas comunes y los espacios compartidos como si fueran tuyos.",
+    "p06.rule3":"Cualquier duda o imprevisto, escríbenos primero por WhatsApp a recepción.",
+    "p07.eyebrow":"Parada 07 · Explora","p07.title":"Vive el Centro y el hostel",
+    "p07.hoodH":"El barrio a tus pies",
+    "p07.hood1":"Las murallas y la Plaza Santo Domingo, corazón del Centro Histórico, están a pocos pasos del hostel.",
+    "p07.hood2":"El Centro Histórico es famoso por sus balcones coloridos y su arquitectura colonial: recorre sus calles con calma y cámara en mano.",
+    "p07.hood3":"De noche el barrio se llena de música — salsa, champeta y vallenato en vivo.",
+    "p07.hostelH":"En Viajero",
+    "p07.hostel1":"Sube al rooftop con piscina — una de las mejores vistas de la ciudad amurallada.",
+    "p07.hostel2":"Pregunta en recepción por las actividades del día: clases de baile, beer pong, yoga.",
+    "p07.hostel3":"¿Vas a salir de fiesta o de tour? Avísanos, con gusto te orientamos.",
+    "p07.quote":"“Viajero no es solo un lugar para dormir: es donde empiezan las mejores historias del viaje.”",
+    "p08.eyebrow":"Parada final · A un mensaje de distancia","p08.title":"Contactos rápidos",
+    "p08.reception.h":"Recepción Viajero","p08.reception.sub":"Toca para abrir WhatsApp",
+    "p08.emergency.h":"Emergencias nacionales","p08.emergency.sub":"Policía, ambulancia y bomberos · toca para llamar",
+    "p08.address.h":"Dirección","p08.address.val":"Calle 38 #10-45","p08.address.sub":"Toca para buscar Viajero en Maps",
+    "p08.wifi.h":"WiFi del hostel","p08.wifi.sub":"Contraseña: viajeroctg",
+        "p08.closing.h":"¡Que tengas un gran viaje!","p08.closing.p":"Guárdanos en tus contactos y cuenta con nosotros para lo que necesites.",
+    "p08.version":"KIT DE SUPERVIVENCIA · v2.0 WEB",
+    "nav.09":"Mapa del hostel",
+    "p09.eyebrow":"Ubícate",
+    "p09.title":"Mapa del hostel",
+    "p09.intro":"Viajero son dos casas conectadas por un pasillo interno. Aquí puedes ubicar tu habitación y las zonas comunes de cada una.",
+    "p09.casa1H":"Habitaciones 101 a 116",
+    "p09.turnRight":"Casa 2 →",
+    "p09.reception":"RECEPCIÓN · ENTRADA",
+    "p09.casa2H":"Habitaciones 117 a 124",
+    "p09.casa2Sub":"Del 117 al 124, alrededor de la piscina.",
+    "p09.connectorBanner":"🔗 ENTRADA POR EL PASILLO DE CASA 1 — llega aquí, esquina superior izquierda",
+    "p09.restobar":"RESTO BAR",
+    "p09.legendRoom":"Habitación",
+    "p09.legendCommon":"Zona común",
+    "p09.legendConnect":"Conexión entre casas",
+    "p09.note":"* Boceto digital hecho a partir del plano de recepción — pregúntanos si te pierdes.",
+    "finder.h":"🔎 Encuentra tu habitación",
+    "finder.p":"Elige tu número y te mostramos el camino desde recepción.",
+    "finder.select":"Elige tu número...",
+    "finder.btn":"Ver ruta",
+    "finder.side.left":"izquierdo",
+    "finder.side.right":"derecho",
+    "finder.sameHouse":"Desde recepción, sigue derecho por el pasillo del lado {side}. Tu habitación {room} es la puerta número {pos} desde la entrada.",
+    "finder.otherHouse":"Desde recepción, sube por el pasillo hasta la altura de la 112, gira a la derecha hacia Casa 2, y sigue por el lado {side}. Tu habitación {room} es la puerta número {pos} de Casa 2.",
+    "promo.badge":"SIGUIENTE PARADA",
+    "promo.title":"¿Ya vas para otra ciudad?",
+    "promo.body":"Extiende tu estadía o reserva en cualquiera de nuestras sedes en Colombia — todas con el mismo código.",
+    "promo.codeLabel":"CÓDIGO",
+    "promo.button":"Reservar en viajerohostels.com",
+  },
+
+  en: {
+    "hero.place":"Old Town · Cartagena, Colombia",
+    "cta.hero1":"Extend your trip or book with us",
+    "cta.hero2":"Code VIAJEROCTG · special rate",
+    "hero.photoLabel":"YOUR PHOTO HERE",
+    "hero.title":"TRAVELER'S<br>SURVIVAL<span class=\"accent\">KIT</span>",
+    "hero.subtitle":"Everything you need to get around, stay safe, and enjoy Cartagena's Old Town like a local.",
+    "nav.01":"Basics","nav.02":"Money","nav.03":"Food",
+    "nav.04":"Safety","nav.05":"Getting around","nav.06":"Weather",
+    "nav.07":"Explore","nav.08":"Contacts",
+    "p01.eyebrow":"Stop 01 · Check-in","p01.title":"House basics",
+    "p01.intro":"Welcome to Viajero! Save these details as soon as you arrive — you'll use them every day of your stay.",
+    "p01.wifi.h":"WiFi","p01.wifi.network":"Network: Viajero","p01.wifi.password":"Password: viajeroctg","p01.wifi.note":"Ask reception for it too when you check in.",
+    "p01.hours.h":"Hours","p01.hours.in":"Check-in: 3:00 pm","p01.hours.out":"Check-out: 11:00 am","p01.hours.note":"Arriving early or need more time? Ask at reception.",
+    "p01.reception.h":"Reception","p01.reception.label":"WhatsApp / calls:","p01.reception.note":"Tap the card to open WhatsApp.",
+    "p01.address.h":"Address","p01.address.pending":"Calle 38 #10-45, Old Town","p01.address.note":"Tap to search Viajero on Maps.",
+    "p01.tip.label":"TIP","p01.tip.body":"Save the reception number as a contact — you'll use it more than you think.",
+    "p01.tip.small":"Message us on WhatsApp for towels, recommendations, or help booking a tour.",
+        "p02.eyebrow":"Stop 02 · Money","p02.title":"ATMs & money exchange nearby",
+    "p02.intro":"ATMs, banks, and exchange spots a few minutes' walk from the hostel — so you never run out of cash.",
+    "p03.eyebrow":"Stop 03 · Food","p03.title":"Where to eat nearby",
+    "p03.intro":"A few of our favorites in San Diego, all walking distance from Viajero. We'll keep adding more over time.",
+    "places.radarNote":"Illustrative map, not to scale — every option here is equally recommended.",
+    "places.photoPending":"Photos coming soon",
+    "places.openMaps":"OPEN IN MAPS",
+    "p04.eyebrow":"Stop 04 · Safety","p04.title":"Getting around Cartagena safely",
+    "p04.zonesH":"Areas you'll spend most of your time in",
+    "p04.zone1":"<b>Centro Histórico, Getsemaní, Bocagrande and El Laguito:</b> busy and safe during the day.",
+    "p04.zone2":"<b>At night:</b> get around by Uber/InDriver or taxi, especially outside these areas.",
+    "p04.zone3":"<b>Bazurto Market:</b> interesting, but best visited with a tour or local guide.",
+    "p04.emergency.h":"National emergency line — Colombia",
+    "p04.emergency.p":"Free, 24/7, from any mobile or landline. Connects you with police, ambulance, and fire. Tap to call.",
+    "p04.policeH":"Tourist Police",
+    "p04.policeP":"A unit specialized in helping foreigners (theft, scams, lost documents). Ask for them in Centro Histórico or Getsemaní for non-urgent help.",
+    "p04.tipsH":"Quick tips",
+    "p04.tip1":"Don't exchange money on the street — use ATMs or established exchange houses.",
+    "p04.tip2":"Carry little cash and keep original documents stored safely.",
+    "p04.tip3":"Agree on the fare before getting in a street taxi or hiring a service.",
+    "p04.tip4":"At the beach, never leave your things unattended.",
+    "p05.eyebrow":"Stop 05 · Getting around","p05.title":"Getting around & paying safely",
+    "p05.moveH":"How to get around the city",
+    "p05.move1":"Uber, InDriver, or official taxis are the most reliable options.",
+    "p05.move2":"If you flag a street taxi, agree on the fare before getting in.",
+    "p05.move3":"At night, it's best to book transport directly from the hostel.",
+    "p05.moneyH":"Money & payments",
+    "p05.money1":"Withdraw from recognized bank ATMs or exchange houses — never from street money-changers.",
+    "p05.money2":"Carry some cash for daily use, but use card whenever you can.",
+    "p05.money3":"Travel insurance with medical coverage is a good idea, even for domestic trips.",
+    "p05.toursH":"Tours & activities",
+    "p05.toursP":"Before booking a tour (islands, diving, boats), ask reception about the hostel's partners — we help you book reliable, certified operators. We'll add direct contacts here soon.",
+    "p06.eyebrow":"Stop 06 · Weather","p06.title":"Weather & packing",
+    "p06.climateH":"Cartagena's weather",
+    "p06.climate1":"December to April: dry season, hot with clear skies.",
+    "p06.climate2":"May to November: rainy season, with short, heavy downpours.",
+    "p06.climate3":"Hydrate often — humid heat dehydrates you faster than usual.",
+    "p06.packH":"What to pack",
+    "p06.pack1":"Sunscreen, a cap, and light, breathable clothing.",
+    "p06.pack2":"ID — bring it with you when going out at night too.",
+    "p06.pack3":"A reusable water bottle.",
+    "p06.rulesH":"House rules",
+    "p06.rulesNote":"* Summary version — we'll swap this for Viajero's official house rules.",
+    "p06.rule1":"Respect other guests' rest, especially at night.",
+    "p06.rule2":"Take care of common areas and shared spaces as if they were your own.",
+    "p06.rule3":"Any doubt or issue, message reception on WhatsApp first.",
+    "p07.eyebrow":"Stop 07 · Explore","p07.title":"Live the Old Town & the hostel",
+    "p07.hoodH":"The neighborhood at your doorstep",
+    "p07.hood1":"The city walls and Plaza Santo Domingo, the heart of the Old Town, are steps from the hostel.",
+    "p07.hood2":"The Old Town is famous for its colorful balconies and colonial architecture — wander the streets, camera in hand.",
+    "p07.hood3":"At night the neighborhood fills with live music — salsa, champeta, and vallenato.",
+    "p07.hostelH":"At Viajero",
+    "p07.hostel1":"Head up to the rooftop pool — one of the best views of the walled city.",
+    "p07.hostel2":"Ask reception about the day's activities: dance classes, beer pong, yoga.",
+    "p07.hostel3":"Heading out to party or on a tour? Let us know, we're happy to point you in the right direction.",
+    "p07.quote":"“Viajero isn't just a place to sleep — it's where the best travel stories begin.”",
+    "p08.eyebrow":"Final stop · One message away","p08.title":"Quick contacts",
+    "p08.reception.h":"Viajero Reception","p08.reception.sub":"Tap to open WhatsApp",
+    "p08.emergency.h":"National emergencies","p08.emergency.sub":"Police, ambulance & fire · tap to call",
+    "p08.address.h":"Address","p08.address.val":"Calle 38 #10-45","p08.address.sub":"Tap to search Viajero on Maps",
+    "p08.wifi.h":"Hostel WiFi","p08.wifi.sub":"Password: viajeroctg",
+        "p08.closing.h":"Have a great trip!","p08.closing.p":"Save us to your contacts and count on us for anything you need.",
+    "p08.version":"SURVIVAL KIT · v2.0 WEB",
+    "nav.09":"Hostel map",
+    "p09.eyebrow":"Find your way",
+    "p09.title":"Hostel map",
+    "p09.intro":"Viajero is two houses connected by an internal corridor. Use this to find your room and each house's common areas.",
+    "p09.casa1H":"Rooms 101 to 116",
+    "p09.turnRight":"House 2 →",
+    "p09.reception":"RECEPTION · ENTRANCE",
+    "p09.casa2H":"Rooms 117 to 124",
+    "p09.casa2Sub":"Rooms 117 to 124, around the pool.",
+    "p09.connectorBanner":"🔗 ENTRANCE VIA THE HOUSE 1 CORRIDOR — arrives here, top-left corner",
+    "p09.restobar":"RESTO BAR",
+    "p09.legendRoom":"Room",
+    "p09.legendCommon":"Common area",
+    "p09.legendConnect":"Connection between houses",
+    "p09.note":"* Digital sketch made from reception's floor plan — ask us if you get lost.",
+    "finder.h":"🔎 Find your room",
+    "finder.p":"Pick your room number and we'll show you the way from reception.",
+    "finder.select":"Choose your room...",
+    "finder.btn":"Show route",
+    "finder.side.left":"left",
+    "finder.side.right":"right",
+    "finder.sameHouse":"From reception, go straight down the {side}-hand corridor. Room {room} is the {pos}th door from the entrance.",
+    "finder.otherHouse":"From reception, walk up to room 112, turn right into House 2, then follow the {side}-hand side. Room {room} is the {pos}th door in House 2.",
+    "promo.badge":"NEXT STOP",
+    "promo.title":"Heading to another city?",
+    "promo.body":"Extend your stay or book any of our locations across Colombia — all with the same code.",
+    "promo.codeLabel":"CODE",
+    "promo.button":"Book at viajerohostels.com",
+  },
+
+  fr: {
+    "hero.place":"Centre historique · Carthagène des Indes",
+    "cta.hero1":"Prolonge ton voyage ou réserve chez nous",
+    "cta.hero2":"Code VIAJEROCTG · tarif spécial",
+    "hero.photoLabel":"TA PHOTO ICI",
+    "hero.title":"KIT DE<br>SURVIE<span class=\"accent\">DU VOYAGEUR</span>",
+    "hero.subtitle":"Tout ce qu'il te faut pour te déplacer, rester en sécurité et profiter du Centre historique de Carthagène comme un local.",
+    "nav.01":"L'essentiel","nav.02":"Argent","nav.03":"Manger",
+    "nav.04":"Sécurité","nav.05":"Déplacements","nav.06":"Météo",
+    "nav.07":"Explorer","nav.08":"Contacts",
+    "p01.eyebrow":"Étape 01 · Arrivée","p01.title":"L'essentiel de la maison",
+    "p01.intro":"Bienvenue chez Viajero ! Note ces infos dès ton arrivée — tu en auras besoin tous les jours de ton séjour.",
+    "p01.wifi.h":"WiFi","p01.wifi.network":"Réseau : Viajero","p01.wifi.password":"Mot de passe : viajeroctg","p01.wifi.note":"Demande-le aussi à la réception à ton arrivée.",
+    "p01.hours.h":"Horaires","p01.hours.in":"Arrivée : 15h00","p01.hours.out":"Départ : 11h00","p01.hours.note":"Tu arrives plus tôt ou as besoin de plus de temps ? Demande à la réception.",
+    "p01.reception.h":"Réception","p01.reception.label":"WhatsApp / appels :","p01.reception.note":"Touche la carte pour ouvrir WhatsApp.",
+    "p01.address.h":"Adresse","p01.address.pending":"Calle 38 #10-45, Centre historique","p01.address.note":"Touche pour chercher Viajero sur Maps.",
+    "p01.tip.label":"ASTUCE","p01.tip.body":"Enregistre le numéro de la réception — tu vas t'en servir plus que tu ne le crois.",
+    "p01.tip.small":"Écris-nous sur WhatsApp pour des serviettes, des conseils ou de l'aide pour une excursion.",
+        "p02.eyebrow":"Étape 02 · Argent","p02.title":"Distributeurs et bureaux de change à proximité",
+    "p02.intro":"Distributeurs, banques et bureaux de change à quelques minutes à pied de l'auberge — pour ne jamais être à court de liquide.",
+    "p03.eyebrow":"Étape 03 · Repas","p03.title":"Où manger à proximité",
+    "p03.intro":"Quelques-uns de nos favoris à San Diego, tous accessibles à pied depuis Viajero. On en ajoutera d'autres avec le temps.",
+    "places.radarNote":"Carte illustrative, pas à l'échelle — toutes les options sont recommandées de la même façon.",
+    "places.photoPending":"Photos à venir",
+    "places.openMaps":"OUVRIR DANS MAPS",
+    "p04.eyebrow":"Étape 04 · Sécurité","p04.title":"Se déplacer en sécurité à Carthagène",
+    "p04.zonesH":"Les zones où tu passeras le plus de temps",
+    "p04.zone1":"<b>Centro Histórico, Getsemaní, Bocagrande et El Laguito :</b> très fréquentées et sûres de jour.",
+    "p04.zone2":"<b>La nuit :</b> déplace-toi en Uber/InDriver ou taxi, surtout en dehors de ces zones.",
+    "p04.zone3":"<b>Marché de Bazurto :</b> intéressant, mais mieux vaut y aller avec une excursion ou un guide local.",
+    "p04.emergency.h":"Numéro d'urgence national — Colombie",
+    "p04.emergency.p":"Gratuit, 24h/24, depuis n'importe quel mobile ou fixe. Relié à la police, aux ambulances et aux pompiers. Touche pour appeler.",
+    "p04.policeH":"Police touristique",
+    "p04.policeP":"Unité spécialisée dans l'aide aux étrangers (vols, arnaques, documents perdus). Demande-la dans le Centro Histórico ou à Getsemaní pour une aide non urgente.",
+    "p04.tipsH":"Conseils rapides",
+    "p04.tip1":"Ne change pas d'argent dans la rue : utilise des distributeurs ou bureaux de change reconnus.",
+    "p04.tip2":"Garde peu de liquide sur toi et laisse tes documents originaux en sécurité.",
+    "p04.tip3":"Négocie le prix avant de monter dans un taxi ou de prendre un service.",
+    "p04.tip4":"À la plage, ne laisse jamais tes affaires sans surveillance.",
+    "p05.eyebrow":"Étape 05 · Déplacements","p05.title":"Se déplacer et payer sans souci",
+    "p05.moveH":"Comment se déplacer en ville",
+    "p05.move1":"Uber, InDriver ou les taxis officiels sont les options les plus fiables.",
+    "p05.move2":"Si tu prends un taxi dans la rue, négocie le prix avant de monter.",
+    "p05.move3":"La nuit, mieux vaut réserver un transport directement depuis l'auberge.",
+    "p05.moneyH":"Argent et paiements",
+    "p05.money1":"Retire dans les distributeurs de banques ou bureaux de change reconnus, jamais avec des changeurs de rue.",
+    "p05.money2":"Garde un peu de liquide pour le quotidien, mais paie par carte quand c'est possible.",
+    "p05.money3":"Une assurance voyage avec couverture médicale est une bonne idée, même pour un voyage national.",
+    "p05.toursH":"Excursions et activités",
+    "p05.toursP":"Avant de réserver une excursion (îles, plongée, bateaux), demande à la réception les partenaires de l'auberge — on t'aide à réserver des prestataires fiables et certifiés. On ajoutera bientôt leurs contacts directs ici.",
+    "p06.eyebrow":"Étape 06 · Météo","p06.title":"Météo et bagages",
+    "p06.climateH":"Le climat de Carthagène",
+    "p06.climate1":"Décembre à avril : saison sèche, chaude et ciel dégagé.",
+    "p06.climate2":"Mai à novembre : saison des pluies, averses courtes et fortes.",
+    "p06.climate3":"Hydrate-toi souvent — la chaleur humide déshydrate plus vite que d'habitude.",
+    "p06.packH":"Quoi emporter",
+    "p06.pack1":"Crème solaire, casquette et vêtements légers et respirants.",
+    "p06.pack2":"Pièce d'identité — à avoir aussi en sortant le soir.",
+    "p06.pack3":"Une gourde réutilisable.",
+    "p06.rulesH":"Vie en communauté",
+    "p06.rulesNote":"* Version résumée — sera remplacée par le règlement officiel de Viajero.",
+    "p06.rule1":"Respecte le repos des autres résidents, surtout la nuit.",
+    "p06.rule2":"Prends soin des espaces communs comme s'ils étaient les tiens.",
+    "p06.rule3":"En cas de doute ou d'imprévu, écris d'abord à la réception sur WhatsApp.",
+    "p07.eyebrow":"Étape 07 · Explorer","p07.title":"Vivre le Centre historique et l'auberge",
+    "p07.hoodH":"Le quartier à deux pas",
+    "p07.hood1":"Les remparts et la Plaza Santo Domingo, cœur du Centre historique, sont à quelques pas de l'auberge.",
+    "p07.hood2":"Le Centre historique est célèbre pour ses balcons colorés et son architecture coloniale : parcours ses rues tranquillement, appareil photo en main.",
+    "p07.hood3":"La nuit, le quartier se remplit de musique live — salsa, champeta et vallenato.",
+    "p07.hostelH":"Chez Viajero",
+    "p07.hostel1":"Monte sur le rooftop avec piscine — l'une des plus belles vues sur la ville fortifiée.",
+    "p07.hostel2":"Demande à la réception les activités du jour : cours de danse, beer pong, yoga.",
+    "p07.hostel3":"Tu sors faire la fête ou en excursion ? Dis-le-nous, on se fera un plaisir de te conseiller.",
+    "p07.quote":"« Viajero n'est pas juste un endroit où dormir : c'est là que commencent les plus belles histoires de voyage. »",
+    "p08.eyebrow":"Dernière étape · À un message de distance","p08.title":"Contacts rapides",
+    "p08.reception.h":"Réception Viajero","p08.reception.sub":"Touche pour ouvrir WhatsApp",
+    "p08.emergency.h":"Urgences nationales","p08.emergency.sub":"Police, ambulance et pompiers · touche pour appeler",
+    "p08.address.h":"Adresse","p08.address.val":"Calle 38 #10-45","p08.address.sub":"Touche pour chercher Viajero sur Maps",
+    "p08.wifi.h":"WiFi de l'auberge","p08.wifi.sub":"Mot de passe : viajeroctg",
+        "p08.closing.h":"Bon voyage !","p08.closing.p":"Enregistre-nous dans tes contacts et compte sur nous pour tout ce dont tu as besoin.",
+    "p08.version":"KIT DE SURVIE · v2.0 WEB",
+    "nav.09":"Plan de l'auberge",
+    "p09.eyebrow":"Repère-toi",
+    "p09.title":"Plan de l'auberge",
+    "p09.intro":"Viajero, ce sont deux maisons reliées par un couloir intérieur. Utilise ce plan pour trouver ta chambre et les espaces communs de chacune.",
+    "p09.casa1H":"Chambres 101 à 116",
+    "p09.turnRight":"Maison 2 →",
+    "p09.reception":"RÉCEPTION · ENTRÉE",
+    "p09.casa2H":"Chambres 117 à 124",
+    "p09.casa2Sub":"Chambres 117 à 124, autour de la piscine.",
+    "p09.connectorBanner":"🔗 ENTRÉE PAR LE COULOIR DE LA MAISON 1 — arrivée ici, coin supérieur gauche",
+    "p09.restobar":"RESTO BAR",
+    "p09.legendRoom":"Chambre",
+    "p09.legendCommon":"Espace commun",
+    "p09.legendConnect":"Connexion entre les maisons",
+    "p09.note":"* Croquis numérique réalisé à partir du plan de la réception — demande-nous si tu te perds.",
+    "finder.h":"🔎 Trouve ta chambre",
+    "finder.p":"Choisis ton numéro et on t'indique le chemin depuis la réception.",
+    "finder.select":"Choisis ton numéro...",
+    "finder.btn":"Voir le trajet",
+    "finder.side.left":"gauche",
+    "finder.side.right":"droite",
+    "finder.sameHouse":"Depuis la réception, va tout droit dans le couloir de {side}. La chambre {room} est la {pos}e porte depuis l'entrée.",
+    "finder.otherHouse":"Depuis la réception, avance jusqu'à la 112, tourne à droite vers la Maison 2, puis suis le côté {side}. La chambre {room} est la {pos}e porte de la Maison 2.",
+    "promo.badge":"PROCHAINE ÉTAPE",
+    "promo.title":"Direction une autre ville ?",
+    "promo.body":"Prolonge ton séjour ou réserve dans n'importe laquelle de nos auberges en Colombie — toutes avec le même code.",
+    "promo.codeLabel":"CODE",
+    "promo.button":"Réserver sur viajerohostels.com",
+  },
+
+  pt: {
+    "hero.place":"Centro Histórico · Cartagena das Índias",
+    "cta.hero1":"Estenda sua viagem ou reserve com a gente",
+    "cta.hero2":"Código VIAJEROCTG · preço especial",
+    "hero.photoLabel":"SUA FOTO AQUI",
+    "hero.title":"KIT DE<br>SOBREVIVÊNCIA<span class=\"accent\">DO VIAJANTE</span>",
+    "hero.subtitle":"Tudo o que você precisa para se locomover, se cuidar e curtir o Centro Histórico de Cartagena como um morador local.",
+    "nav.01":"O básico","nav.02":"Dinheiro","nav.03":"Comida",
+    "nav.04":"Segurança","nav.05":"Mobilidade","nav.06":"Clima",
+    "nav.07":"Explore","nav.08":"Contatos",
+    "p01.eyebrow":"Parada 01 · Check-in","p01.title":"O básico da casa",
+    "p01.intro":"Bem-vindo(a) ao Viajero! Guarde estes dados assim que chegar — você vai precisar deles todos os dias da sua estadia.",
+    "p01.wifi.h":"WiFi","p01.wifi.network":"Rede: Viajero","p01.wifi.password":"Senha: viajeroctg","p01.wifi.note":"Peça também na recepção ao chegar.",
+    "p01.hours.h":"Horários","p01.hours.in":"Check-in: 15h00","p01.hours.out":"Check-out: 11h00","p01.hours.note":"Vai chegar antes ou precisa de mais tempo? Pergunte na recepção.",
+    "p01.reception.h":"Recepção","p01.reception.label":"WhatsApp / ligações:","p01.reception.note":"Toque no cartão para abrir o WhatsApp.",
+    "p01.address.h":"Endereço","p01.address.pending":"Calle 38 #10-45, Centro Histórico","p01.address.note":"Toque para buscar o Viajero no Maps.",
+    "p01.tip.label":"DICA","p01.tip.body":"Salve o número da recepção como contato — você vai usá-lo mais do que imagina.",
+    "p01.tip.small":"Escreva no WhatsApp para pedir toalhas, recomendações ou ajuda com um passeio.",
+        "p02.eyebrow":"Parada 02 · Dinheiro","p02.title":"Caixas eletrônicos e câmbio por perto",
+    "p02.intro":"Caixas eletrônicos, bancos e casas de câmbio a poucos minutos a pé do hostel — para você nunca ficar sem dinheiro.",
+    "p03.eyebrow":"Parada 03 · Comida","p03.title":"Onde comer por perto",
+    "p03.intro":"Alguns dos nossos favoritos em San Diego, todos a poucos passos do Viajero. Vamos adicionar mais com o tempo.",
+    "places.radarNote":"Mapa ilustrativo, sem escala — todas as opções são igualmente recomendadas.",
+    "places.photoPending":"Fotos em breve",
+    "places.openMaps":"ABRIR NO MAPS",
+    "p04.eyebrow":"Parada 04 · Segurança","p04.title":"Se deslocar com segurança em Cartagena",
+    "p04.zonesH":"Áreas onde você vai passar a maior parte do tempo",
+    "p04.zone1":"<b>Centro Histórico, Getsemaní, Bocagrande e El Laguito:</b> bem movimentadas e seguras de dia.",
+    "p04.zone2":"<b>À noite:</b> use Uber/InDriver ou táxi, principalmente fora dessas áreas.",
+    "p04.zone3":"<b>Mercado de Bazurto:</b> interessante, mas melhor visitar com um passeio ou guia local.",
+    "p04.emergency.h":"Linha única de emergência — Colômbia",
+    "p04.emergency.p":"Gratuita, 24h, de qualquer celular ou fixo. Conecta com polícia, ambulância e bombeiros. Toque para ligar.",
+    "p04.policeH":"Polícia de Turismo",
+    "p04.policeP":"Unidade especializada em atender estrangeiros (roubos, golpes, documentos perdidos). Procure por ela no Centro Histórico ou em Getsemaní para ajuda não urgente.",
+    "p04.tipsH":"Dicas rápidas",
+    "p04.tip1":"Não troque dinheiro na rua: use caixas eletrônicos ou casas de câmbio estabelecidas.",
+    "p04.tip2":"Ande com pouco dinheiro e deixe os documentos originais guardados.",
+    "p04.tip3":"Combine o preço antes de entrar em um táxi ou contratar um serviço.",
+    "p04.tip4":"Na praia, nunca deixe suas coisas sem vigilância.",
+    "p05.eyebrow":"Parada 05 · Mobilidade","p05.title":"Se deslocar e pagar sem sustos",
+    "p05.moveH":"Como se deslocar pela cidade",
+    "p05.move1":"Uber, InDriver ou táxis oficiais são as opções mais confiáveis.",
+    "p05.move2":"Se pegar um táxi na rua, combine a tarifa antes de entrar.",
+    "p05.move3":"À noite, é melhor pedir o transporte direto do hostel.",
+    "p05.moneyH":"Dinheiro e pagamentos",
+    "p05.money1":"Saque em caixas eletrônicos de bancos ou casas de câmbio reconhecidas, nunca com cambistas de rua.",
+    "p05.money2":"Leve algum dinheiro para o dia a dia, mas use cartão sempre que puder.",
+    "p05.money3":"Um seguro viagem com cobertura médica é uma boa ideia, mesmo em viagem nacional.",
+    "p05.toursH":"Passeios e atividades",
+    "p05.toursP":"Antes de reservar um passeio (ilhas, mergulho, barcos), pergunte na recepção sobre os parceiros do hostel — ajudamos você a contratar operadores confiáveis e certificados. Em breve adicionaremos os contatos diretos aqui.",
+    "p06.eyebrow":"Parada 06 · Clima","p06.title":"Clima e o que levar",
+    "p06.climateH":"O clima de Cartagena",
+    "p06.climate1":"Dezembro a abril: estação seca, quente e com céu limpo.",
+    "p06.climate2":"Maio a novembro: estação chuvosa, com pancadas curtas e fortes.",
+    "p06.climate3":"Hidrate-se com frequência — o calor úmido desidrata mais rápido do que o normal.",
+    "p06.packH":"O que levar",
+    "p06.pack1":"Protetor solar, boné e roupas leves e frescas.",
+    "p06.pack2":"Documento de identidade — leve também ao sair à noite.",
+    "p06.pack3":"Garrafa de água reutilizável.",
+    "p06.rulesH":"Convivência na casa",
+    "p06.rulesNote":"* Versão resumida — será substituída pelo regulamento oficial do Viajero.",
+    "p06.rule1":"Respeite o descanso dos demais hóspedes, principalmente à noite.",
+    "p06.rule2":"Cuide das áreas comuns e espaços compartilhados como se fossem seus.",
+    "p06.rule3":"Qualquer dúvida ou imprevisto, escreva primeiro para a recepção pelo WhatsApp.",
+    "p07.eyebrow":"Parada 07 · Explore","p07.title":"Viva o Centro e o hostel",
+    "p07.hoodH":"O bairro à sua porta",
+    "p07.hood1":"As muralhas e a Plaza Santo Domingo, coração do Centro Histórico, ficam a poucos passos do hostel.",
+    "p07.hood2":"O Centro Histórico é famoso por suas varandas coloridas e arquitetura colonial: percorra as ruas com calma, câmera na mão.",
+    "p07.hood3":"À noite o bairro se enche de música ao vivo — salsa, champeta e vallenato.",
+    "p07.hostelH":"No Viajero",
+    "p07.hostel1":"Suba ao rooftop com piscina — uma das melhores vistas da cidade amuralhada.",
+    "p07.hostel2":"Pergunte na recepção sobre as atividades do dia: aulas de dança, beer pong, yoga.",
+    "p07.hostel3":"Vai sair para festejar ou fazer um passeio? Nos avise, teremos prazer em te orientar.",
+    "p07.quote":"“Viajero não é só um lugar para dormir: é onde começam as melhores histórias da viagem.”",
+    "p08.eyebrow":"Última parada · A uma mensagem de distância","p08.title":"Contatos rápidos",
+    "p08.reception.h":"Recepção Viajero","p08.reception.sub":"Toque para abrir o WhatsApp",
+    "p08.emergency.h":"Emergências nacionais","p08.emergency.sub":"Polícia, ambulância e bombeiros · toque para ligar",
+    "p08.address.h":"Endereço","p08.address.val":"Calle 38 #10-45","p08.address.sub":"Toque para buscar o Viajero no Maps",
+    "p08.wifi.h":"WiFi do hostel","p08.wifi.sub":"Senha: viajeroctg",
+        "p08.closing.h":"Tenha uma ótima viagem!","p08.closing.p":"Nos salve nos seus contatos e conte conosco para o que precisar.",
+    "p08.version":"KIT DE SOBREVIVÊNCIA · v2.0 WEB",
+    "nav.09":"Mapa do hostel",
+    "p09.eyebrow":"Se localize",
+    "p09.title":"Mapa do hostel",
+    "p09.intro":"O Viajero são duas casas conectadas por um corredor interno. Use isso para encontrar seu quarto e as áreas comuns de cada uma.",
+    "p09.casa1H":"Quartos 101 a 116",
+    "p09.turnRight":"Casa 2 →",
+    "p09.reception":"RECEPÇÃO · ENTRADA",
+    "p09.casa2H":"Quartos 117 a 124",
+    "p09.casa2Sub":"Do 117 ao 124, ao redor da piscina.",
+    "p09.connectorBanner":"🔗 ENTRADA PELO CORREDOR DA CASA 1 — chega aqui, canto superior esquerdo",
+    "p09.restobar":"RESTO BAR",
+    "p09.legendRoom":"Quarto",
+    "p09.legendCommon":"Área comum",
+    "p09.legendConnect":"Conexão entre as casas",
+    "p09.note":"* Esboço digital feito a partir da planta da recepção — pergunte a nós se você se perder.",
+    "finder.h":"🔎 Encontre seu quarto",
+    "finder.p":"Escolha o número do seu quarto e mostramos o caminho a partir da recepção.",
+    "finder.select":"Escolha seu número...",
+    "finder.btn":"Ver rota",
+    "finder.side.left":"esquerda",
+    "finder.side.right":"direita",
+    "finder.sameHouse":"Da recepção, siga reto pelo corredor do lado {side}. O quarto {room} é a {pos}ª porta a partir da entrada.",
+    "finder.otherHouse":"Da recepção, suba até a 112, vire à direita para a Casa 2, e siga pelo lado {side}. O quarto {room} é a {pos}ª porta da Casa 2.",
+    "promo.badge":"PRÓXIMA PARADA",
+    "promo.title":"Vai para outra cidade?",
+    "promo.body":"Estenda sua estadia ou reserve em qualquer uma das nossas unidades na Colômbia — todas com o mesmo código.",
+    "promo.codeLabel":"CÓDIGO",
+    "promo.button":"Reservar em viajerohostels.com",
+  },
+
+  de: {
+    "hero.place":"Altstadt · Cartagena de Indias",
+    "cta.hero1":"Verlängere deine Reise oder buche bei uns",
+    "cta.hero2":"Code VIAJEROCTG · Sonderpreis",
+    "hero.photoLabel":"DEIN FOTO HIER",
+    "hero.title":"ÜBERLEBENS-<br>KIT<span class=\"accent\">FÜR REISENDE</span>",
+    "hero.subtitle":"Alles, was du brauchst, um dich fortzubewegen, sicher zu bleiben und Cartagenas Altstadt wie ein Einheimischer zu genießen.",
+    "nav.01":"Basics","nav.02":"Geld","nav.03":"Essen",
+    "nav.04":"Sicherheit","nav.05":"Unterwegs","nav.06":"Wetter",
+    "nav.07":"Entdecken","nav.08":"Kontakte",
+    "p01.eyebrow":"Stopp 01 · Check-in","p01.title":"Das Wichtigste im Haus",
+    "p01.intro":"Willkommen bei Viajero! Speichere diese Infos gleich bei der Ankunft — du brauchst sie jeden Tag deines Aufenthalts.",
+    "p01.wifi.h":"WLAN","p01.wifi.network":"Netzwerk: Viajero","p01.wifi.password":"Passwort: viajeroctg","p01.wifi.note":"Frag auch an der Rezeption danach, wenn du ankommst.",
+    "p01.hours.h":"Zeiten","p01.hours.in":"Check-in: 15:00 Uhr","p01.hours.out":"Check-out: 11:00 Uhr","p01.hours.note":"Kommst du früher an oder brauchst mehr Zeit? Frag an der Rezeption.",
+    "p01.reception.h":"Rezeption","p01.reception.label":"WhatsApp / Anrufe:","p01.reception.note":"Tippe auf die Karte, um WhatsApp zu öffnen.",
+    "p01.address.h":"Adresse","p01.address.pending":"Calle 38 #10-45, Altstadt","p01.address.note":"Tippen, um Viajero in Maps zu suchen.",
+    "p01.tip.label":"TIPP","p01.tip.body":"Speichere die Rezeptionsnummer als Kontakt — du wirst sie öfter brauchen, als du denkst.",
+    "p01.tip.small":"Schreib uns auf WhatsApp für Handtücher, Empfehlungen oder Hilfe bei einer Tour.",
+        "p02.eyebrow":"Stopp 02 · Geld","p02.title":"Geldautomaten & Geldwechsel in der Nähe",
+    "p02.intro":"Geldautomaten, Banken und Wechselstuben nur wenige Gehminuten vom Hostel entfernt — damit dir nie das Bargeld ausgeht.",
+    "p03.eyebrow":"Stopp 03 · Essen","p03.title":"Essen in der Nähe",
+    "p03.intro":"Ein paar unserer Favoriten in San Diego, alle fußläufig vom Viajero. Wir ergänzen die Liste mit der Zeit.",
+    "places.radarNote":"Illustrative Karte, nicht maßstabsgetreu — alle Optionen werden gleichermaßen empfohlen.",
+    "places.photoPending":"Fotos folgen bald",
+    "places.openMaps":"IN MAPS ÖFFNEN",
+    "p04.eyebrow":"Stopp 04 · Sicherheit","p04.title":"Sicher unterwegs in Cartagena",
+    "p04.zonesH":"Gegenden, in denen du die meiste Zeit verbringst",
+    "p04.zone1":"<b>Centro Histórico, Getsemaní, Bocagrande und El Laguito:</b> tagsüber belebt und sicher.",
+    "p04.zone2":"<b>Nachts:</b> nutze Uber/InDriver oder ein Taxi, besonders außerhalb dieser Gegenden.",
+    "p04.zone3":"<b>Bazurto-Markt:</b> interessant, aber am besten mit einer Tour oder ortskundigen Führung besuchen.",
+    "p04.emergency.h":"Landesweite Notrufnummer — Kolumbien",
+    "p04.emergency.p":"Kostenlos, rund um die Uhr, von jedem Handy oder Festnetz. Verbindet dich mit Polizei, Rettungsdienst und Feuerwehr. Tippen zum Anrufen.",
+    "p04.policeH":"Touristenpolizei",
+    "p04.policeP":"Eine Einheit, die auf Hilfe für Ausländer spezialisiert ist (Diebstahl, Betrug, verlorene Dokumente). Frag im Centro Histórico oder in Getsemaní danach für nicht dringende Anliegen.",
+    "p04.tipsH":"Schnelle Tipps",
+    "p04.tip1":"Wechsle kein Geld auf der Straße — nutze Geldautomaten oder etablierte Wechselstuben.",
+    "p04.tip2":"Trage wenig Bargeld bei dir und bewahre Originaldokumente sicher auf.",
+    "p04.tip3":"Vereinbare den Preis, bevor du in ein Taxi steigst oder einen Service buchst.",
+    "p04.tip4":"Lass am Strand deine Sachen nie unbeaufsichtigt.",
+    "p05.eyebrow":"Stopp 05 · Unterwegs","p05.title":"Unterwegs & sicher bezahlen",
+    "p05.moveH":"Wie du dich in der Stadt fortbewegst",
+    "p05.move1":"Uber, InDriver oder offizielle Taxis sind die zuverlässigsten Optionen.",
+    "p05.move2":"Wenn du ein Straßentaxi nimmst, vereinbare den Preis vor der Fahrt.",
+    "p05.move3":"Nachts am besten den Transport direkt über das Hostel buchen.",
+    "p05.moneyH":"Geld & Bezahlung",
+    "p05.money1":"Hebe an Geldautomaten von Banken oder anerkannten Wechselstuben ab, niemals bei Straßenwechslern.",
+    "p05.money2":"Nimm etwas Bargeld für den Alltag mit, zahle aber mit Karte, wann immer möglich.",
+    "p05.money3":"Eine Reiseversicherung mit medizinischer Abdeckung ist auch bei Inlandsreisen empfehlenswert.",
+    "p05.toursH":"Touren & Aktivitäten",
+    "p05.toursP":"Bevor du eine Tour buchst (Inseln, Tauchen, Boote), frag an der Rezeption nach den Partnern des Hostels — wir helfen dir, zuverlässige, zertifizierte Anbieter zu buchen. Direkte Kontakte fügen wir hier bald hinzu.",
+    "p06.eyebrow":"Stopp 06 · Wetter","p06.title":"Wetter & Packliste",
+    "p06.climateH":"Das Klima in Cartagena",
+    "p06.climate1":"Dezember bis April: Trockenzeit, heiß mit klarem Himmel.",
+    "p06.climate2":"Mai bis November: Regenzeit mit kurzen, heftigen Schauern.",
+    "p06.climate3":"Trink oft genug — feuchte Hitze dehydriert schneller als gewohnt.",
+    "p06.packH":"Was du mitbringen solltest",
+    "p06.pack1":"Sonnencreme, eine Kappe und leichte, luftige Kleidung.",
+    "p06.pack2":"Ausweisdokument — auch nachts beim Ausgehen dabeihaben.",
+    "p06.pack3":"Eine wiederverwendbare Wasserflasche.",
+    "p06.rulesH":"Zusammenleben im Haus",
+    "p06.rulesNote":"* Zusammengefasste Version — wird durch die offizielle Hausordnung von Viajero ersetzt.",
+    "p06.rule1":"Respektiere die Ruhe der anderen Gäste, besonders nachts.",
+    "p06.rule2":"Behandle Gemeinschaftsbereiche so, als wären sie deine eigenen.",
+    "p06.rule3":"Bei Fragen oder Problemen zuerst der Rezeption auf WhatsApp schreiben.",
+    "p07.eyebrow":"Stopp 07 · Entdecken","p07.title":"Die Altstadt & das Hostel erleben",
+    "p07.hoodH":"Das Viertel direkt vor der Tür",
+    "p07.hood1":"Die Stadtmauer und die Plaza Santo Domingo, das Herz der Altstadt, liegen nur wenige Schritte vom Hostel entfernt.",
+    "p07.hood2":"Die Altstadt ist bekannt für ihre bunten Balkone und die koloniale Architektur — schlendere in Ruhe mit der Kamera durch die Gassen.",
+    "p07.hood3":"Nachts füllt sich das Viertel mit Livemusik — Salsa, Champeta und Vallenato.",
+    "p07.hostelH":"Im Viajero",
+    "p07.hostel1":"Geh hoch zum Rooftop-Pool — einer der schönsten Ausblicke auf die ummauerte Altstadt.",
+    "p07.hostel2":"Frag an der Rezeption nach den Aktivitäten des Tages: Tanzkurse, Beer Pong, Yoga.",
+    "p07.hostel3":"Willst du feiern gehen oder eine Tour machen? Sag uns Bescheid, wir beraten dich gerne.",
+    "p07.quote":"„Viajero ist nicht nur ein Ort zum Schlafen — hier beginnen die besten Reisegeschichten.“",
+    "p08.eyebrow":"Letzter Stopp · Nur eine Nachricht entfernt","p08.title":"Schnellkontakte",
+    "p08.reception.h":"Viajero Rezeption","p08.reception.sub":"Tippen, um WhatsApp zu öffnen",
+    "p08.emergency.h":"Landesweiter Notruf","p08.emergency.sub":"Polizei, Rettungsdienst & Feuerwehr · tippen zum Anrufen",
+    "p08.address.h":"Adresse","p08.address.val":"Calle 38 #10-45","p08.address.sub":"Tippen, um Viajero in Maps zu suchen",
+    "p08.wifi.h":"WLAN des Hostels","p08.wifi.sub":"Passwort: viajeroctg",
+        "p08.closing.h":"Gute Reise!","p08.closing.p":"Speicher uns in deinen Kontakten und melde dich, wenn du etwas brauchst.",
+    "p08.version":"ÜBERLEBENSKIT · v2.0 WEB",
+    "nav.09":"Hostel-Karte",
+    "p09.eyebrow":"Orientierung",
+    "p09.title":"Hostel-Karte",
+    "p09.intro":"Viajero besteht aus zwei Häusern, verbunden durch einen Innenflur. Damit findest du dein Zimmer und die Gemeinschaftsbereiche jedes Hauses.",
+    "p09.casa1H":"Zimmer 101 bis 116",
+    "p09.turnRight":"Haus 2 →",
+    "p09.reception":"REZEPTION · EINGANG",
+    "p09.casa2H":"Zimmer 117 bis 124",
+    "p09.casa2Sub":"Zimmer 117 bis 124, rund um den Pool.",
+    "p09.connectorBanner":"🔗 EINGANG ÜBER DEN FLUR VON HAUS 1 — kommt hier an, obere linke Ecke",
+    "p09.restobar":"RESTO BAR",
+    "p09.legendRoom":"Zimmer",
+    "p09.legendCommon":"Gemeinschaftsbereich",
+    "p09.legendConnect":"Verbindung zwischen den Häusern",
+    "p09.note":"* Digitale Skizze nach dem Grundriss der Rezeption — frag uns, wenn du dich verlaufen hast.",
+    "finder.h":"🔎 Finde dein Zimmer",
+    "finder.p":"Wähle deine Zimmernummer und wir zeigen dir den Weg ab der Rezeption.",
+    "finder.select":"Zimmer wählen...",
+    "finder.btn":"Route zeigen",
+    "finder.side.left":"linken",
+    "finder.side.right":"rechten",
+    "finder.sameHouse":"Geh von der Rezeption geradeaus durch den {side} Flur. Zimmer {room} ist die {pos}. Tür ab dem Eingang.",
+    "finder.otherHouse":"Geh von der Rezeption bis Zimmer 112, biege rechts nach Haus 2 ab und folge der {side} Seite. Zimmer {room} ist die {pos}. Tür in Haus 2.",
+    "promo.badge":"NÄCHSTER STOPP",
+    "promo.title":"Geht's weiter in eine andere Stadt?",
+    "promo.body":"Verlängere deinen Aufenthalt oder buche in jedem unserer Hostels in Kolumbien — alle mit demselben Code.",
+    "promo.codeLabel":"CODE",
+    "promo.button":"Auf viajerohostels.com buchen",
+  },
+};
+
+</script>
+<script>
+(function(){
+  let currentLang = localStorage.getItem('viajero-lang') || 'es';
+
+  function applyIcons(){
+    document.querySelectorAll('[data-icon]').forEach(function(el){
+      // radar containers keep their data-icon for per-point use; only fill
+      // simple icon slots (nav/info/contact) that don't have children yet.
+      if(!el.classList.contains('radar')){
+        el.innerHTML = svgIcon(el.getAttribute('data-icon'));
+      }
+    });
+  }
+
+  function applyTranslations(lang){
+    const dict = T[lang] || T.es;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      const key = el.getAttribute('data-i18n');
+      if(dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      const key = el.getAttribute('data-i18n-html');
+      if(dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.documentElement.setAttribute('lang', lang);
+  }
+
+  function buildMapsUrl(name, address){
+    const q = encodeURIComponent(name + ' ' + address + ' Cartagena de Indias');
+    return 'https://www.google.com/maps/search/?api=1&query=' + q;
+  }
+
+  function renderRadar(containerId, places, lang){
+    const el = document.getElementById(containerId);
+    if(!el) return;
+    const iconName = el.getAttribute('data-icon');
+    const accent = el.getAttribute('data-accent') === 'teal' ? 'var(--teal)' : 'var(--orange)';
+    el.innerHTML = '';
+
+    // rings
+    [1, 0.68].forEach(function(f){
+      const ring = document.createElement('div');
+      ring.className = 'ring';
+      ring.style.width = (f*100) + '%';
+      ring.style.height = (f*100) + '%';
+      el.appendChild(ring);
+    });
+    const sweep = document.createElement('div');
+    sweep.className = 'sweep';
+    el.appendChild(sweep);
+
+    const hostel = document.createElement('div');
+    hostel.className = 'hostel';
+    hostel.textContent = 'H';
+    el.appendChild(hostel);
+    const hlabel = document.createElement('div');
+    hlabel.className = 'hostel-label';
+    hlabel.textContent = lang === 'en' ? "YOU ARE HERE" : lang === 'fr' ? 'TU ES ICI' : lang === 'pt' ? 'VOCÊ ESTÁ AQUI' : lang === 'de' ? 'DU BIST HIER' : 'TÚ ESTÁS AQUÍ';
+    el.appendChild(hlabel);
+
+    const n = places.length;
+    const radius = 38; // % of container
+    places.forEach(function(place, i){
+      const angle = (360 / n) * i - 90; // start at top
+      const rad = angle * Math.PI / 180;
+      const x = 50 + radius * Math.cos(rad);
+      const y = 50 + radius * Math.sin(rad);
+
+      const pt = document.createElement('a');
+      pt.className = 'pt';
+      pt.style.left = x + '%';
+      pt.style.top = y + '%';
+      pt.style.background = accent;
+      pt.href = buildMapsUrl(place.name, place.address);
+      pt.target = '_blank';
+      pt.rel = 'noopener';
+      pt.innerHTML = svgIcon(iconName);
+      pt.setAttribute('aria-label', place.name);
+      el.appendChild(pt);
+
+      const lbl = document.createElement('div');
+      lbl.className = 'pt-label';
+      lbl.style.left = x + '%';
+      lbl.style.top = (y > 50 ? (y + 8) : (y - 12)) + '%';
+      lbl.textContent = place.name;
+      el.appendChild(lbl);
+    });
+  }
+
+  function renderDirectory(containerId, places, lang){
+    const el = document.getElementById(containerId);
+    if(!el) return;
+    el.innerHTML = '';
+    const accentClass = el.id === 'dir-money' ? 'i-teal' : 'i-orange';
+    const iconName = el.id === 'dir-money' ? 'coin' : 'food';
+    const openLabel = (T[lang] || T.es)['places.openMaps'];
+
+    places.forEach(function(place){
+      const row = document.createElement('a');
+      row.className = 'dirow';
+      row.href = buildMapsUrl(place.name, place.address);
+      row.target = '_blank';
+      row.rel = 'noopener';
+
+      const ic = document.createElement('span');
+      ic.className = 'ic ' + accentClass;
+      ic.innerHTML = svgIcon(iconName);
+
+      const txt = document.createElement('div');
+      txt.className = 'txt';
+      const h4 = document.createElement('h4');
+      h4.textContent = place.name;
+      const p = document.createElement('p');
+      p.textContent = place.address + '  ·  ' + (place.note[lang] || place.note.es);
+      txt.appendChild(h4); txt.appendChild(p);
+
+      const go = document.createElement('span');
+      go.className = 'go';
+      go.textContent = openLabel + ' \u203A';
+
+      row.appendChild(ic); row.appendChild(txt); row.appendChild(go);
+      el.appendChild(row);
+    });
+  }
+
+  function renderPlaces(lang){
+    renderRadar('radar-money', PLACES.money, lang);
+    renderRadar('radar-food', PLACES.food, lang);
+    renderDirectory('dir-money', PLACES.money, lang);
+    renderDirectory('dir-food', PLACES.food, lang);
+  }
+
+  function setLanguage(lang){
+    currentLang = lang;
+    localStorage.setItem('viajero-lang', lang);
+    document.querySelectorAll('.langbar button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    applyTranslations(lang);
+    renderPlaces(lang);
+  }
+
+  document.querySelectorAll('.langbar button').forEach(function(btn){
+    btn.addEventListener('click', function(){ setLanguage(btn.getAttribute('data-lang')); });
+  });
+
+  // ---------------------------------------------------------------------
+  // ROOM FINDER — highlights the walking route from reception to a room
+  // ---------------------------------------------------------------------
+  function clearRoute(){
+    document.querySelectorAll('.tier.on-route').forEach(function(el){ el.classList.remove('on-route'); });
+    document.querySelectorAll('.route-target').forEach(function(el){ el.classList.remove('route-target'); });
+    document.querySelectorAll('.route-active').forEach(function(el){ el.classList.remove('route-active'); });
+  }
+
+  function highlightRange(planEl, fromIdx, toIdx){
+    var tiers = Array.from(planEl.children).filter(function(c){ return c.classList.contains('tier'); });
+    var lo = Math.min(fromIdx, toIdx), hi = Math.max(fromIdx, toIdx);
+    for (var i = lo; i <= hi; i++){
+      if (tiers[i]) tiers[i].classList.add('on-route');
+    }
+  }
+
+  function findRoom(num){
+    clearRoute();
+    var roomEl = document.querySelector('[data-room="' + num + '"]');
+    if (!roomEl) return;
+    var house = roomEl.getAttribute('data-house');
+    var side = roomEl.getAttribute('data-side');
+    roomEl.classList.add('route-target');
+
+    var plan1 = document.getElementById('plan-casa1');
+    var entrance = document.getElementById('entrance-casa1');
+    var pasillo = document.getElementById('pasillo-box');
+    entrance.classList.add('route-active');
+
+    var tiers1 = Array.from(plan1.children).filter(function(c){ return c.classList.contains('tier'); });
+    var entranceIdx = tiers1.length - 1;
+
+    var dict = T[currentLang] || T.es;
+    var sideWord = dict['finder.side.' + side] || side;
+    var resultEl = document.getElementById('finder-result');
+    var posInHouse;
+
+    if (house === '1'){
+      var roomTierIdx = tiers1.findIndex(function(t){ return t.contains(roomEl); });
+      highlightRange(plan1, entranceIdx, roomTierIdx);
+      // position count: how many room tiers between entrance and target on that side
+      posInHouse = 0;
+      for (var i = entranceIdx; i >= roomTierIdx; i--){
+        if (tiers1[i].querySelector('.room[data-side="' + side + '"]')) posInHouse++;
+      }
+      resultEl.innerHTML = dict['finder.sameHouse']
+        .replace('{side}', '<b>' + sideWord + '</b>')
+        .replace('{room}', '<b>' + num + '</b>')
+        .replace('{pos}', '<b>' + posInHouse + '</b>');
+    } else {
+      pasillo.classList.add('route-active');
+      var pasilloIdx = tiers1.findIndex(function(t){ return t.contains(pasillo); });
+      highlightRange(plan1, entranceIdx, pasilloIdx);
+
+      var plan2 = document.getElementById('plan-casa2');
+      var tiers2 = Array.from(plan2.children).filter(function(c){ return c.classList.contains('tier'); });
+      var roomTierIdx2 = tiers2.findIndex(function(t){ return t.contains(roomEl); });
+      highlightRange(plan2, 0, roomTierIdx2);
+
+      posInHouse = 0;
+      for (var j = 0; j <= roomTierIdx2; j++){
+        if (tiers2[j].querySelector('.room[data-side="' + side + '"]')) posInHouse++;
+      }
+      resultEl.innerHTML = dict['finder.otherHouse']
+        .replace('{side}', '<b>' + sideWord + '</b>')
+        .replace('{room}', '<b>' + num + '</b>')
+        .replace('{pos}', '<b>' + posInHouse + '</b>');
+    }
+
+    resultEl.classList.add('show');
+    roomEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+  }
+
+  var findBtn = document.getElementById('room-find-btn');
+  if (findBtn){
+    findBtn.addEventListener('click', function(){
+      var val = document.getElementById('room-select').value;
+      if (val) findRoom(val);
+    });
+  }
+
+  applyIcons();
+  setLanguage(currentLang);
+})();
+
+</script>
+</body>
+</html>
